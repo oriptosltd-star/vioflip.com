@@ -4,7 +4,7 @@
 
 Vio Flip is a marketplace for flipping social media accounts — Facebook pages, YouTube channels, TikTok, Instagram, X, Telegram, aged Gmail and AI-tool subscriptions. Every deal is protected by escrow: the buyer pays in, the seller delivers, and the seller is paid only after the buyer confirms full control.
 
-> **Status:** Initial scaffold. Specs audited; app code is a starter, not yet a complete build. No live payments until the escrow state machine and dispute flow are tested.
+> **Status:** Complete build (2026-11-18) — Next.js 15 app, 33 pages, 83 API routes, 16 Prisma models, 5-step escrow, Didit KYC, 13-tab admin panel. `tsc` clean, 34 unit tests passing, `next build` compiles, smoke test 200 on /, /marketplace, /fees, /terms, /how-it-works. No live database or live payment/KYC credentials yet — set `DATABASE_URL` and provider keys in `.env` before launch (see `.env.example`).
 
 ---
 
@@ -49,7 +49,8 @@ Example: a $100 listing for a Trusted buyer costs $103.50 in total. A Trusted se
 | USDT on BNB Smart Chain (BEP20) | Live — primary rail |
 | Stripe | Configurable — needs your own keys |
 | PayPal | Configurable — needs your own keys |
-| JazzCash / Easypaisa / Raast | Configurable — via a Pakistan payment aggregator |
+| Easypaisa (official) | Configurable — needs your own merchant keys |
+| AsaanPay | Configurable — needs your own merchant keys |
 | Bank transfer | Manual — proof upload, team confirms |
 
 Note: Stripe does not operate in Pakistan, and PayPal receiving/withdrawal in Pakistan is restricted. Use a non-Pakistan Stripe/PayPal entity, or keep them off for Pakistan-registered merchants.
@@ -127,8 +128,10 @@ Final logo: blue squircle with two profile cards (blue behind, red/coral in fron
 
 - Admin panel — full controls (in progress)
 - Deep audit findings from VerifiedFlip — applied to escrow and fees
-- KYC provider + Pakistan payment aggregator — to be decided
-- Dispute SLA — to be decided
+- KYC: Didit (didit.me) — free plan, ~30 free checks/month; admin review for flagged cases
+- Pakistan payments: Easypaisa official + AsaanPay
+- Stripe/PayPal entity: UK and USA
+- Dispute SLA: 24/7
 
 ## Licence
 

@@ -63,15 +63,16 @@ Status: Live = works in v1. Configurable = settings field exists, needs keys/acc
 | USDT BEP20 | Global | Live | Platform wallet address, network = BEP20 only |
 | Stripe | Global cards, 46+ countries | Configurable | BYO Stripe secret + publishable key, webhook secret. Not for a Pakistan-registered merchant. |
 | PayPal | Global, 200+ countries | Configurable | BYO PayPal client ID + secret, webhook ID. Pakistan receiving/withdrawal restricted. |
-| JazzCash | Pakistan, PKR | Configurable via aggregator | Aggregator API key (e.g. Kpaisa / Flux Pay / ZurvaPay), merchant ID, webhook secret |
-| Easypaisa | Pakistan, PKR | Configurable via aggregator | Same aggregator as JazzCash, one API for both |
+| JazzCash | Pakistan, PKR | Not in v1 | Removed — Pakistan payments are Easypaisa official + AsaanPay only |
+| Easypaisa | Pakistan, PKR | Configurable, off by default | Easypaisa official merchant API: merchant ID, API key, webhook secret |
+| AsaanPay | Pakistan, PKR | Configurable, off by default | AsaanPay merchant API: merchant ID, API key, webhook secret |
 | Bank transfer | Pakistan / global | Manual | Bank name, account title, IBAN/account no., proof upload, manual confirm |
-| Raast QR | Pakistan | Configurable via aggregator | Via same Pakistan aggregator, dynamic QR |
+| Raast QR | Pakistan | Not in v1 | No aggregator decided — Pakistan rails are Easypaisa official + AsaanPay only |
 
 Notes:
 
 - Stripe does not operate in Pakistan; PayPal receiving/withdrawing in Pakistan remains restricted. Use a non-Pakistan Stripe/PayPal entity, or an intermediary, or keep them off for PK merchants. [3]
-- JazzCash / Easypaisa direct merchant = separate application, compliance review, own credentials per provider. Aggregator = one API for JazzCash, Easypaisa, Raast QR, cards and bank transfer, with hosted checkout or direct API and signed webhooks. [4][5]
+- Easypaisa official merchant + AsaanPay are the Pakistan rails (decided 2026-11-18). No Kpaisa / Flux Pay / ZurvaPay aggregator. [4][5]
 - USDT is the only escrow funding rail in v1. Card / wallet methods top up the wallet first, then buy with escrow. No direct seller payment outside escrow.
 - All methods: test keys first, webhook signature verify, idempotency key per order, no secret keys in client code.
 
@@ -83,13 +84,13 @@ Notes:
 | USDT BEP20 wallet top-up / withdraw | Live |
 | Fees by trust level, shown pre-pay | Live |
 | Stripe / PayPal | Configurable, off by default |
-| JazzCash / Easypaisa via aggregator | Configurable, off by default |
+| Easypaisa official + AsaanPay | Configurable, off by default |
 | Bank transfer | Manual, on by default |
 | Seller dashboard, shop insights (7/30/90 days) | Live |
 
 ## Decisions (decided by user, 2026-11-18)
 
-- KYC: manual — team reviews ID card + selfie, no third-party KYC provider in v1.
+- KYC: Didit (didit.me) — Free plan $0/month, $10 free credit/month, full KYC $0.33/check (ID $0.15 + passive liveness $0.10 + face match $0.05), ~30 free full checks/month. Integration via Didit workflow/session API + webhook; API key and workflow ID from env vars only, never hardcoded. Admin manual review queue for Didit REVIEW/flagged cases — team approves/rejects those.
 - Pakistan payments: Easypaisa official + AsaanPay (not Kpaisa / Flux Pay / ZurvaPay).
 - Stripe/PayPal entity: UK and USA.
 - Dispute SLA: 24/7 — disputes handled round the clock.

@@ -13,7 +13,7 @@ Do not copy VerifiedFlip's name, logo, or copy. Clone its structure:
 - **Escrow:** 5 steps — Paid → Delivered → Confirmed → Safety review → Paid out. 3-day delivery window. YouTube: 7-day hold for primary-owner transfer. Accounts: 14-day cover. Dispute/claim within 72h of delivery.
 - **Seller / merchant dashboard:** create listing + ownership proof, wallet, sales/orders, trust levels.
 - **Fees (VerifiedFlip model):** listing free, withdrawal free. Seller 3–5%, buyer 3–4%. Trust levels: New 5%/4%, Verified 4%/4%, Trusted 3.5%/3.5% (5 deals, 14+ days), Elite 3%/3% (20 deals, 10+ reviews 4.7+, $10k+ sales).
-- **Payments:** USDT (BEP20) primary wallet — auto-credit. Merchant integrations (configurable, not live until keys added): Stripe, PayPal, JazzCash, Easypaisa, bank transfer.
+- **Payments:** USDT (BEP20) primary wallet — auto-credit. Merchant integrations (configurable, not live until keys added): Stripe (UK entity), PayPal (USA entity), Easypaisa official, AsaanPay, bank transfer. No JazzCash, no aggregator.
 - **Trust & safety:** ID check, ownership proof, contact details hidden in chat, reviews/ratings.
 
 ## 2. Tech stack (recommended)
@@ -25,7 +25,7 @@ Matches the user's existing stack (sms.oriptos.com: Next.js 14.2.3, Prisma, Next
 - **Auth:** NextAuth (Google + email), ID verification status on User
 - **DB:** PostgreSQL + Prisma (same as sms-panel)
 - **Realtime:** Pusher (chat, order status) — already used by user
-- **Payments:** USDT BEP20 wallet (manual/auto-credit via provider webhook), Stripe + PayPal SDKs behind a single `payments/` adapter; JazzCash/Easypaisa/bank transfer as manual methods
+- **Payments:** USDT BEP20 wallet (manual/auto-credit via provider webhook), Stripe + PayPal SDKs behind a single `payments/` adapter; Easypaisa official + AsaanPay / bank transfer as manual methods
 - **Storage:** S3-compatible / Hostinger storage for listing screenshots, ID docs (private)
 - **Testing / quality:** ESLint, Prettier, Vitest for escrow fee math
 

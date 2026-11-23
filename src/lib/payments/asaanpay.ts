@@ -1,0 +1,87 @@
+// AsaanPay — Pakistan payments, configurable, OFF by default.
+// Source: docs/escrow-payments.md (decided 2026-11-18: Easypaisa official +
+// AsaanPay; NOT Kpaisa/Flux Pay/ZurvaPay).
+// v1 status: integration stub. No live calls are made: env keys are absent
+// in v1, and the provider endpoint URLs / request signing scheme are
+// TO-CONFIGURE from the official AsaanPay merchant documentation before
+// wiring createCheckout / verifyWebhookSignature to the live API.
+// This module NEVER throws "not implemented": when unconfigured it returns
+// { configured: false, message }.
+//
+// Env: ASAANPAY_MERCHANT_ID, ASAANPAY_API_KEY, ASAANPAY_WEBHOOK_SECRET.
+//
+// Documented request/response shape (to confirm against provider docs):
+//   createCheckout input:  { userId, amountCents (PKR minor units), orderId?,
+//                            returnUrl?, cancelUrl? }
+//   createCheckout output: { configured, checkoutUrl?, reference?, message }
+//   webhook: provider POSTs a payment notification; verify with
+//   ASAANPAY_WEBHOOK_SECRET (scheme per provider docs — TO-CONFIGURE).
+
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+export const ASAANPAY_CURRENCY = "PKR";
+
+export function isConfigured(): boolean {
+  return Boolean(
+    process.env.ASAANPAY_MERCHANT_ID?.trim() &&
+      process.env.ASAANPAY_API_KEY?.trim(),
+  );
+}
+
+export interface AsaanPayCheckoutInput {
+  userId: string;
+  amountCents: number;
+  orderId?: string;
+  returnUrl?: string;
+  cancelUrl?: string;
+}
+
+export interface AsaanPayCheckoutResult {
+  configured: boolean;
+  checkoutUrl: string | null;
+  reference: string | null;
+  message: string;
+}
+
+export async function createCheckout(
+  _input: AsaanPayCheckoutInput,
+): Promise<AsaanPayCheckoutResult> {
+  if (!isConfigured()) {
+    return {
+      configured: false,
+      checkoutUrl: null,
+      reference: null,
+      message:
+        "AsaanPay is not configured. Set ASAANPAY_MERCHANT_ID and ASAANPAY_API_KEY, then wire the checkout call from the official AsaanPay merchant docs.",
+    };
+  }
+  // Keys present but the live endpoint is TO-CONFIGURE from provider docs.
+  return {
+    configured: true,
+    checkoutUrl: null,
+    reference: null,
+    message:
+      "AsaanPay keys are present, but the live checkout endpoint is not wired in v1. See the official AsaanPay merchant docs to configure the endpoint and request signing.",
+  };
+}
+
+// Generic constant-time HMAC-SHA256 comparison. The exact AsaanPay webhook
+// signature scheme (header name, payload canonicalisation) is TO-CONFIGURE
+// from the provider docs; until then a missing secret or signature fails
+// closed (returns false).
+export function verifyWebhookSignature(
+  rawBody: string | Buffer,
+  signature: string | null | undefined,
+): boolean {
+  const secret = process.env.ASAANPAY_WEBHOOK_SECRET?.trim();
+  if (!secret || !signature) return false;
+  const body = typeof rawBody === "string" ? rawBody : rawBody.toString("utf8");
+  const expected = createHmac("sha256", secret).update(body).digest("hex");
+  try {
+    const a = Buffer.from(expected, "utf8");
+    const b = Buffer.from(signature.trim(), "utf8");
+    return a.length === b.length && timingSafeEqual(a, b);
+  } catch {
+    return false;
+  }
+}

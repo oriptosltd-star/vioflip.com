@@ -9,8 +9,9 @@
 > design, modelled on the observed public flows — not VerifiedFlip's internal API.
 > No live credentials are included. Money: USD, 1 USDT = $1. Primary rail:
 > USDT (BNB Smart Chain / BEP20); merchant integrations configurable:
-> Stripe, PayPal, JazzCash, Easypaisa, bank transfer (keys/wallet address in settings,
-> never hard-coded, never in this spec).
+> Stripe (UK entity), PayPal (USA entity), Easypaisa official, AsaanPay,
+> bank transfer (keys/wallet address in settings, never hard-coded, never
+> in this spec). No JazzCash, no Kpaisa/Flux Pay/ZurvaPay aggregator.
 
 ## 1. Conventions
 
@@ -38,7 +39,7 @@
 | `role` | enum `buyer \| seller \| both \| admin \| support` | default `both` |
 | `trust_level` | enum `new \| verified \| trusted \| elite` | computed, see §4 |
 | `email_verified` | bool | |
-| `id_verified` | bool | ID card + selfie, manual review |
+| `id_verified` | bool | Didit KYC (ID + liveness + face match); admin reviews Didit-flagged cases |
 | `id_verification_status` | enum `none \| pending \| approved \| rejected` | |
 | `last_online_at` | timestamp | shown on seller profile |
 | `completed_deals` | int | denormalised counter |
@@ -199,7 +200,7 @@ Auth: all except `GET /listings`, `GET /listings/:id`, `GET /categories`,
 | `GET /me` | Current user, wallet balance, trust level |
 | `PATCH /me` | Username, avatar, notification prefs |
 | `GET /users/:id/public` | Seller profile: trust level, completed deals, last online, rating, reviews |
-| `POST /me/verify-id` | Submit ID photo + selfie → `id_verification_status=pending` |
+| `POST /me/verify-id` | Create a Didit verification session → user completes ID + selfie in Didit flow; webhook sets `id_verification_status` (`approved` / `rejected` / `pending` for flagged cases) |
 | `GET /me/verification` | Verification status |
 | `GET /me/shop-insights?range=7d\|30d\|90d` | Views, chats, orders, earnings per day; best listings |
 
