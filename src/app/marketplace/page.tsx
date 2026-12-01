@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Prisma } from "@prisma/client";
-import { getPrisma } from "@/lib/db";
+import { getPrisma, withDbTimeout } from "@/lib/db";
 import ListingCard from "@/components/ListingCard";
 import SearchBar from "@/components/SearchBar";
 import { EmptyState } from "@/components/ui";
@@ -75,22 +75,28 @@ export default async function MarketplacePage(props: {
   let total = 0;
   if (db) {
     try {
-      if (sp.category) {
-        const cat = await db.category.findUnique({ where: { slug: sp.category } });
-        if (cat) where.categoryId = cat.id;
-        else where.categoryId = "__none__";
-      }
-      categories = await db.category.findMany({ where: { isActive: true }, orderBy: { name: "asc" } });
-      [listings, total] = await Promise.all([
-        db.listing.findMany({
-          where,
-          include: { seller: true, category: true },
-          orderBy,
-          skip: (page - 1) * limit,
-          take: limit,
-        }),
-        db.listing.count({ where }),
-      ]);
+      // Timeout guard: a hung query engine must never stall the page.
+      await withDbTimeout(
+        (async () => {
+          if (sp.category) {
+            const cat = await db.category.findUnique({ where: { slug: sp.category } });
+            if (cat) where.categoryId = cat.id;
+            else where.categoryId = "__none__";
+          }
+          categories = await db.category.findMany({ where: { isActive: true }, orderBy: { name: "asc" } });
+          [listings, total] = await Promise.all([
+            db.listing.findMany({
+              where,
+              include: { seller: true, category: true },
+              orderBy,
+              skip: (page - 1) * limit,
+              take: limit,
+            }),
+            db.listing.count({ where }),
+          ]);
+        })(),
+        8000
+      );
     } catch {
       listings = [];
       total = 0;

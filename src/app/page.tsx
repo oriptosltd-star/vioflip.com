@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Banner, Category, Prisma } from "@prisma/client";
-import { getPrisma } from "@/lib/db";
+import { getPrisma, withDbTimeout } from "@/lib/db";
 import ListingCard from "@/components/ListingCard";
 import CategoryGrid from "@/components/CategoryGrid";
 import SearchBar from "@/components/SearchBar";
@@ -28,21 +28,28 @@ export default async function Home() {
   let banners: Banner[] = [];
   if (db) {
     try {
-      categories = await db.category.findMany({
-        where: { isActive: true },
-        orderBy: { listingCount: "desc" },
-        take: 12,
-      });
-      listings = await db.listing.findMany({
-        where: { status: "live" },
-        include: { seller: true, category: true },
-        orderBy: { createdAt: "desc" },
-        take: 8,
-      });
-      banners = await db.banner.findMany({
-        where: { active: true },
-        orderBy: { sortOrder: "asc" },
-      });
+      // Timeout guard: a hung query engine must never stall the page.
+      // withDbTimeout resolves null on timeout; already-loaded data stays.
+      await withDbTimeout(
+        (async () => {
+          categories = await db.category.findMany({
+            where: { isActive: true },
+            orderBy: { listingCount: "desc" },
+            take: 12,
+          });
+          listings = await db.listing.findMany({
+            where: { status: "live" },
+            include: { seller: true, category: true },
+            orderBy: { createdAt: "desc" },
+            take: 8,
+          });
+          banners = await db.banner.findMany({
+            where: { active: true },
+            orderBy: { sortOrder: "asc" },
+          });
+        })(),
+        8000
+      );
     } catch {
       categories = [];
       listings = [];

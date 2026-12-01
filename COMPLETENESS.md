@@ -32,25 +32,48 @@ Checked live on 2026-11-18 after the admin-panel edit (artifact v2).
 
 Built in workspace/vio-flip/system/ by 6 parallel module agents + coordinator
 verification. Supervisor round 6 (2026-11-18) re-ran the audit independently:
-`npx tsc --noEmit` exit 0, `npx vitest run` 41/41 passed (34 + 7 new Didit
-tests), `npx next build` compiled, smoke test HTTP 200 on /, /marketplace,
-/fees, /terms, /how-it-works. Audit fixed one real bug before pushing: the
-Didit API host was the undocumented https://api.didit.me/v2 — corrected to
-the documented https://verification.didit.me/v3 (session + decision
-endpoints, X-Signature-V2 canonical webhook verification). Ready to push to
-GitHub main in round 6 — supervisor audit passed; push is pending GitHub
-write approval (commit hash will be in repo history once pushed; binary logo PNGs / Urbanist
-TTFs / favicon.ico left out — snapshot pushes are UTF-8 only).
+`npx tsc --noEmit` exit 0, `npx vitest run` 41/41 passed, `npx next build`
+compiled, smoke test HTTP 200 on /, /marketplace, /fees, /terms,
+/how-it-works. Audit fixed one real bug before pushing: the Didit API host
+was the undocumented https://api.didit.me/v2 — corrected to the documented
+https://verification.didit.me/v3. Ready to push to GitHub main in round 6 —
+supervisor audit passed; push is pending GitHub write approval.
 
 - Stack: Next.js 15.1 App Router + TypeScript (strict) + Tailwind 3.4 +
   Prisma 6.19.3 + NextAuth v4 + Pusher + Zod + Vitest.
-- Files: 170 source files under src/ + prisma/ — 33 pages, 82 /api/v1 route
-  files (incl. 6 webhooks), 16 Prisma models.
+- Verification (coordinator, 2026-11-18): `npx tsc --noEmit` exit 0 (zero
+  errors); `npx vitest run` 34/34 passed; `npx next build` compiled
+  successfully (1 benign webpack warning: dynamic import in
+  src/lib/session.ts); production smoke test on port 3100: /fees, /terms,
+  /how-it-works, /marketplace, / all HTTP 200 (pages degrade to empty
+  states with no live DB).
+- Files: 168 source files — 33 pages, 83 API route files.
 - Decided settings applied: KYC Didit (didit.me, free plan, ~30 free
   checks/month, $0.33/check after; admin review for flagged cases);
   Easypaisa official + AsaanPay; Stripe UK / PayPal USA (off by default);
   dispute SLA 24/7; escrow 3/3/7/14-day timers; fees by trust tier;
   USDT BEP20 primary; promos FLIP10 −10%, FIRST5 −5%.
-- Not run yet — no live database or live credentials exist in this workspace:
-  `npm run db:seed` needs DATABASE_URL + SEED_ADMIN_PASSWORD; Didit /
-  Stripe / PayPal / Easypaisa / AsaanPay need real keys in `.env`.
+- Toolchain notes: plain `npm install` fails (Prisma engines postinstall
+  ECONNRESET from Node fetch); use `npm install --ignore-scripts` and
+  regenerate the client via the local mirror
+  `PRISMA_ENGINES_MIRROR=http://127.0.0.1:8765
+  PRISMA_ENGINES_CHECKSUM_IGNORE_MISSING=1 npx prisma generate`
+  (mirror dir /tmp/prisma-mirror; restart it if the VM restarts).
+- Seed: `npm run db:seed` (tsx) with DATABASE_URL + SEED_ADMIN_PASSWORD.
+  Not run yet — no live database exists in this workspace.
+
+## Production hardening — 2026-12-01
+- 504 root cause (evidence): Nov 23 evening the account's LVE process
+  limit was exhausted (SSH dead 30 tries / 37 min, `fork: retry: Resource
+  temporarily unavailable`); Passenger could not spawn the app, nginx 504.
+  NOT the missing DATABASE_URL: pages render fast with no DB (verified
+  2026-12-01: homepage 200 in 0.03s, empty states).
+- Fix: `src/lib/db.ts` — getPrisma() returns null when DATABASE_URL is
+  unset (no Prisma engine spawn at all); new withDbTimeout() (8s) wraps
+  homepage + marketplace queries; all 11 DB-backed pages already guard
+  null (early EmptyState or `if (db)`). Maintenance mode now enforced in
+  `src/app/layout.tsx` (setting existed but nothing checked it; admins
+  bypass, no-DB means off). No static export.
+- Local smoke test (no DB): / 200 0.26s, /marketplace 200 0.09s,
+  /fees 200, /how-it-works 200, /listing/does-not-exist 200 (EmptyState),
+  /admin 307 (sign-in redirect), /no-such-page 404. tsc 0, next build 0.
