@@ -18,7 +18,16 @@ const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 function createClient(): PrismaClient {
   const url = process.env.DATABASE_URL?.trim();
   if (url) {
-    const pool = new Pool({ connectionString: url, max: 5 });
+    // Timeouts so a hung connection can never wedge the pool (2026-12-01):
+    // a connect that cannot complete fails fast, and a hung query is
+    // killed server-side — a wedged client is released instead of holding
+    // one of the 5 pool slots forever and stalling every DB-backed page.
+    const pool = new Pool({
+      connectionString: url,
+      max: 5,
+      connectionTimeoutMillis: 5000,
+      statement_timeout: 8000,
+    });
     return new PrismaClient({ adapter: new PrismaPg(pool) });
   }
   return new PrismaClient();

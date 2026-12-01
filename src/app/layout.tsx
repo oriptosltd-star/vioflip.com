@@ -3,7 +3,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SessionProvider from "@/components/SessionProvider";
-import { getPrisma } from "@/lib/db";
+import { getPrisma, withDbTimeout } from "@/lib/db";
 import { getAllSettings, isMaintenanceMode } from "@/lib/admin";
 import { getCurrentUser } from "@/lib/session";
 
@@ -18,10 +18,20 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   // enforced it. When on, non-admin visitors see a maintenance notice;
   // admins still see the site so they can turn it off. No DB configured
   // means maintenance is off (getPrisma() returns null) — never blocks.
+  // Timeout guard (2026-12-01): getAllSettings() has no timeout of its
+  // own, and it runs on EVERY dynamic page render — a hung DB call here
+  // stalled the whole page (60-90s then a proxy 307). The 5s cap means a
+  // slow DB degrades to "maintenance off" instead of hanging the page;
+  // the pages and footer already have their own withDbTimeout guards.
   let maintenance = false;
   try {
     if (getPrisma()) {
-      const [settings, user] = await Promise.all([getAllSettings(), getCurrentUser()]);
+      const loaded = await withDbTimeout(
+        Promise.all([getAllSettings(), getCurrentUser()]),
+        5000
+      );
+      const settings = loaded?.[0] ?? {};
+      const user = loaded?.[1] ?? null;
       maintenance = isMaintenanceMode(settings) && user?.role !== "admin";
     }
   } catch {
