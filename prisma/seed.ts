@@ -6,10 +6,8 @@
 // `npx prisma db seed` also needs a "prisma.seed" key in package.json,
 // which Module 2 does not own. The seed itself is plain TypeScript and
 // needs no database beyond DATABASE_URL.
-import { PrismaClient } from "@prisma/client";
+import { prisma } from "../src/lib/prisma";
 import bcrypt from "bcryptjs";
-
-const prisma = new PrismaClient();
 
 const CATEGORIES: { slug: string; name: string; icon: string }[] = [
   { slug: "facebook", name: "Facebook", icon: "facebook" },
