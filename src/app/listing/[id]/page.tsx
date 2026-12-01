@@ -18,10 +18,10 @@ export default async function ListingDetailPage(props: {
   const db = getPrisma();
   if (!db) return <EmptyState title="Listing unavailable" hint="Database not connected." />;
   let listing: Prisma.ListingGetPayload<{
-    include: { seller: true; category: true };
+    include: { seller: true, category: true };
   }> | null = null;
   let similar: Prisma.ListingGetPayload<{
-    include: { seller: true; category: true };
+    include: { seller: true, category: true };
   }>[] = [];
   try {
     listing = await db.listing.findUnique({
@@ -49,13 +49,13 @@ export default async function ListingDetailPage(props: {
     <div className="space-y-8 pt-6">
       <div className="grid gap-6 lg:grid-cols-[1fr_340px]">
         <div>
-          <div className="overflow-hidden rounded-2xl border border-gray-100 bg-brandsoft">
+          <div className="overflow-hidden rounded-[32px] border border-line bg-brandsoft">
             {listing.screenshots?.[0] ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={listing.screenshots[0]} alt={listing.title} className="aspect-[16/9] w-full object-cover" />
             ) : (
               <div className="flex aspect-[16/9] items-center justify-center">
-                <span className="text-2xl font-black italic text-brand">{listing.category.name}</span>
+                <span className="text-2xl font-bold italic text-brand">{listing.category.name}</span>
               </div>
             )}
           </div>
@@ -67,7 +67,7 @@ export default async function ListingDetailPage(props: {
               ))}
             </div>
           ) : null}
-          <h1 className="mt-6 text-3xl">{listing.title}</h1>
+          <h1 className="mt-6">{listing.title}</h1>
           <p className="mt-2 text-sm text-gray-500">
             {listing.category.name} · {formatCompact(listing.followers)} followers
             {listing.niche ? ` · ${listing.niche}` : ""}
@@ -85,14 +85,14 @@ export default async function ListingDetailPage(props: {
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-            <p className="text-3xl font-black text-brand">{formatUSD(listing.priceCents)}</p>
+          <div className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
+            <p className="text-3xl font-bold text-brand">{formatUSD(listing.priceCents)}</p>
             <p className="mt-1 text-xs text-gray-500">Buyer fee added at checkout. Escrow protected.</p>
             <div className="mt-4">
               <BuyActions listingId={listing.id} isOwner={isOwner} />
             </div>
           </div>
-          <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+          <div className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
             <p className="text-sm font-bold text-gray-500">Seller</p>
             <Link href={`/profile/${encodeURIComponent(listing.seller.username)}`} className="mt-1 block text-lg font-bold text-ink">
               {listing.seller.username}

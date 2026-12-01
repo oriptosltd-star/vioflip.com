@@ -97,7 +97,7 @@ export default function SellForm({
 
   if (created) {
     return (
-      <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+      <div className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
         <h2 className="text-xl">Listing created</h2>
         <div className="mt-4 flex flex-wrap gap-2">
           <Badge tone="blue">Strength: {created.strengthScore ?? 0}/100</Badge>
@@ -106,7 +106,7 @@ export default function SellForm({
         {created.ownershipCode && !verified ? (
           <div className="mt-4 rounded-xl bg-brandsoft p-4">
             <p className="text-sm font-bold text-ink">Ownership code</p>
-            <p className="mt-1 text-2xl font-black tracking-widest text-brand">{created.ownershipCode}</p>
+            <p className="mt-1 text-2xl font-bold tracking-widest text-brand">{created.ownershipCode}</p>
             <p className="mt-1 text-sm text-gray-600">Paste this code in the account bio or description, then verify.</p>
             <div className="mt-3">
               <Button onClick={verifyOwnership} disabled={busy}>
@@ -124,9 +124,9 @@ export default function SellForm({
     );
   }
 
-  const inputCls = "w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm text-ink outline-none focus:border-brand";
+  const inputCls = "w-full rounded-full border border-gray-200 px-3 py-2.5 text-sm text-ink outline-none focus:border-brand";
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+    <form onSubmit={submit} className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block text-sm font-bold text-ink">
           Category

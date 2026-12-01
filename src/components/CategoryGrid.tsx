@@ -9,7 +9,7 @@ export default function CategoryGrid({ categories }: { categories: Category[] })
         <Link
           key={c.id}
           href={`/marketplace?category=${encodeURIComponent(c.slug)}`}
-          className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition hover:border-brand hover:shadow-md"
+          className="flex items-center gap-3 rounded-[32px] border border-line bg-white p-4 transition hover:-translate-y-0.5 hover:border-brand hover:shadow-[0_12px_32px_rgba(27,37,48,0.10)]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={categoryIcon(c.slug)} alt="" className="h-10 w-10 shrink-0" />

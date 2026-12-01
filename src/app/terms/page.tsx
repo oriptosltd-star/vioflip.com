@@ -1,7 +1,7 @@
 export default function TermsPage() {
   return (
     <div className="mx-auto w-full max-w-4xl space-y-6 pt-6">
-      <h1 className="text-3xl">Terms</h1>
+      <h1 className="">Terms</h1>
       <section className="space-y-3 text-sm leading-relaxed text-gray-700">
         <p><strong className="text-ink">1. Escrow.</strong> All deals go through Vio Flip escrow. Buyer funds are locked until the buyer confirms or the deal is resolved.</p>
         <p><strong className="text-ink">2. Delivery.</strong> Seller has 3 days to deliver. No delivery means an automatic refund to the buyer.</p>

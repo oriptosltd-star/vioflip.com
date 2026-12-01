@@ -87,7 +87,7 @@ export default function OrderActions({
     );
   };
 
-  const inputCls = "w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm text-ink outline-none focus:border-brand";
+  const inputCls = "w-full rounded-full border border-gray-200 px-3 py-2.5 text-sm text-ink outline-none focus:border-brand";
   const isSeller = role === "seller";
   const isBuyer = role === "buyer";
   const canDeliver = isSeller && (order.escrowStep === "paid" || order.escrowStep === "delivering");
@@ -96,10 +96,10 @@ export default function OrderActions({
   const canReview = isBuyer && order.status === "completed" && !order.hasReview;
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+    <div className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
       <h2 className="text-xl">Deal #{order.dealNumber}</h2>
       {order.disputeStatus === "open" ? (
-        <p className="mt-2 rounded-lg bg-[#FDECEA] px-3 py-2 text-sm font-bold text-coral">
+        <p className="mt-2 rounded-full bg-[#FDECEA] px-3 py-2 text-sm font-bold text-coral">
           Dispute open{order.disputeReason ? `: ${order.disputeReason}` : ""}. Funds locked.
         </p>
       ) : null}
@@ -113,7 +113,7 @@ export default function OrderActions({
       {error ? <p className="mt-3 text-sm text-coral">{error}</p> : null}
 
       {showDeliver && canDeliver ? (
-        <form onSubmit={deliver} className="mt-5 space-y-3 border-t border-gray-100 pt-4">
+        <form onSubmit={deliver} className="mt-5 space-y-3 border-t border-line pt-4">
           <p className="text-sm font-bold">Secure handover — never in chat</p>
           <label className="block text-sm font-bold text-ink">
             Handover type
@@ -136,7 +136,7 @@ export default function OrderActions({
       ) : null}
 
       {showProblem && canReport ? (
-        <form onSubmit={report} className="mt-5 space-y-3 border-t border-gray-100 pt-4">
+        <form onSubmit={report} className="mt-5 space-y-3 border-t border-line pt-4">
           <label className="block text-sm font-bold text-ink">
             What is wrong?
             <textarea name="reason" required rows={3} placeholder="Never delivered / no access / not as described" className={`${inputCls} mt-1`} />
@@ -146,7 +146,7 @@ export default function OrderActions({
       ) : null}
 
       {showReview && canReview ? (
-        <form onSubmit={review} className="mt-5 space-y-3 border-t border-gray-100 pt-4">
+        <form onSubmit={review} className="mt-5 space-y-3 border-t border-line pt-4">
           <label className="block text-sm font-bold text-ink">
             Rating
             <select name="rating" className={`${inputCls} mt-1`}>

@@ -18,7 +18,7 @@ export default async function OrdersPage(props: {
   if (!user) {
     return (
       <div className="pt-6">
-        <h1 className="mb-6 text-3xl">Orders</h1>
+        <h1 className="mb-6">Orders</h1>
         <EmptyState title="Sign in to see orders" actionHref="/auth/signin" actionLabel="Sign in" />
       </div>
     );
@@ -42,17 +42,17 @@ export default async function OrdersPage(props: {
 
   return (
     <div className="space-y-6 pt-6">
-      <h1 className="text-3xl">Orders</h1>
+      <h1 className="">Orders</h1>
       <div className="flex gap-2">
         <Link
           href="/orders?type=buying"
-          className={`rounded-lg px-4 py-2 text-sm font-bold ${type === "buying" ? "bg-brand text-white" : "bg-gray-100 text-ink"}`}
+          className={`rounded-full px-4 py-2 text-sm font-bold ${type === "buying" ? "bg-brand text-white" : "bg-gray-100 text-ink"}`}
         >
           Buying
         </Link>
         <Link
           href="/orders?type=selling"
-          className={`rounded-lg px-4 py-2 text-sm font-bold ${type === "selling" ? "bg-brand text-white" : "bg-gray-100 text-ink"}`}
+          className={`rounded-full px-4 py-2 text-sm font-bold ${type === "selling" ? "bg-brand text-white" : "bg-gray-100 text-ink"}`}
         >
           Selling
         </Link>
@@ -64,10 +64,10 @@ export default async function OrdersPage(props: {
           {orders.map((o) => {
             const left = timeLeft(o.escrowStep === "confirming" ? o.confirmDeadlineAt : o.deliveryDeadlineAt);
             return (
-              <Link key={o.id} href={`/orders/${o.id}`} className="block rounded-2xl border border-gray-100 bg-white p-5 shadow-sm hover:shadow-md">
+              <Link key={o.id} href={`/orders/${o.id}`} className="block rounded-[32px] border border-line bg-white p-5 shadow-sm hover:shadow-md">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-bold text-ink">Deal #{o.dealNumber} — {o.listing.title}</p>
-                  <span className="font-black text-brand">{formatUSD(o.totalCents)}</span>
+                  <span className="font-bold text-brand">{formatUSD(o.totalCents)}</span>
                 </div>
                 <div className="mt-3">
                   <EscrowSteps current={o.escrowStep as EscrowStep} />

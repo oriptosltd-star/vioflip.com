@@ -24,10 +24,10 @@ export default function SearchBar({
         value={q}
         onChange={(e) => setQ(e.target.value)}
         placeholder={placeholder}
-        className="min-w-0 flex-1 rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-ink outline-none focus:border-brand"
+        className="min-w-0 flex-1 rounded-full border border-line bg-white px-5 py-3 text-base text-ink outline-none focus:border-brand"
         aria-label="Search"
       />
-      <button type="submit" className="shrink-0 rounded-lg bg-brand px-5 py-3 text-sm font-bold text-white hover:bg-[#0063d6]">
+      <button type="submit" className="shrink-0 rounded-full bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-[#0063d6]">
         Search
       </button>
     </form>

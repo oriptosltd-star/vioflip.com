@@ -34,17 +34,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,900&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,900&display=swap"
           rel="stylesheet"
         />
       </head>
       <body className="min-h-screen bg-white font-sans text-ink antialiased">
         <SessionProvider>
           <Header />
-          <main className="w-full px-4 pb-16 sm:px-6 lg:px-8">
+          {/* pt clears the fixed floating pill header (top gap + 64px pill). */}
+          <main className="w-full px-4 pb-16 pt-24 sm:px-6 lg:px-8">
             {maintenance ? (
               <div className="mx-auto max-w-lg pt-24 text-center">
-                <h1 className="text-3xl">Vio Flip is under maintenance</h1>
+                <h1 className="">Vio Flip is under maintenance</h1>
                 <p className="mt-3 text-base text-gray-500">
                   We will be back shortly.
                 </p>

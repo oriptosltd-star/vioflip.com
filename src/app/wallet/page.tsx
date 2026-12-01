@@ -24,7 +24,7 @@ export default async function WalletPage(props: {
   if (!user) {
     return (
       <div className="pt-6">
-        <h1 className="mb-6 text-3xl">Wallet</h1>
+        <h1 className="mb-6">Wallet</h1>
         <EmptyState title="Sign in to see your wallet" actionHref="/auth/signin" actionLabel="Sign in" />
       </div>
     );
@@ -48,14 +48,14 @@ export default async function WalletPage(props: {
 
   return (
     <div className="space-y-6 pt-6">
-      <h1 className="text-3xl">Wallet</h1>
-      <div className="rounded-2xl bg-ink p-6 text-white">
+      <h1 className="">Wallet</h1>
+      <div className="rounded-[32px] bg-ink p-6 text-white">
         <p className="text-sm font-bold text-gray-400">Balance</p>
-        <p className="mt-1 text-4xl font-black">{formatUSD(balance)}</p>
+        <p className="mt-1 text-4xl font-bold">{formatUSD(balance)}</p>
         <p className="mt-1 text-sm text-gray-400">1 USDT = $1 · Top up and withdraw are free.</p>
       </div>
       <WalletForms />
-      <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+      <div className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-xl">Transactions</h2>
         {txs.length === 0 ? (
           <p className="text-sm text-gray-500">No transactions yet.</p>
@@ -70,7 +70,7 @@ export default async function WalletPage(props: {
                     {t.txid ? ` · ${t.txid.slice(0, 12)}…` : ""}
                   </span>
                 </span>
-                <span className={`text-sm font-black ${t.amountCents >= 0 ? "text-green-700" : "text-coral"}`}>
+                <span className={`text-sm font-bold ${t.amountCents >= 0 ? "text-green-700" : "text-coral"}`}>
                   {t.amountCents >= 0 ? "+" : ""}
                   {formatUSD(t.amountCents)}
                 </span>

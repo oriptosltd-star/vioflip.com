@@ -36,9 +36,9 @@ export function ProfileForm({
     }
   };
 
-  const inputCls = "w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm text-ink outline-none focus:border-brand";
+  const inputCls = "w-full rounded-full border border-gray-200 px-3 py-2.5 text-sm text-ink outline-none focus:border-brand";
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+    <form onSubmit={submit} className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
       <h2 className="text-xl">Profile</h2>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <label className="block text-sm font-bold text-ink">
@@ -93,7 +93,7 @@ export function KycCard({
   };
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+    <div className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
       <h2 className="text-xl">ID verification — Didit</h2>
       <div className="mt-3 flex flex-wrap gap-2">
         {idVerified ? (

@@ -16,7 +16,7 @@ export default async function PublicProfilePage(props: {
   if (!db) return <EmptyState title="Profile unavailable" hint="Database not connected." />;
   let seller: User | null = null;
   let listings: Prisma.ListingGetPayload<{
-    include: { seller: true; category: true };
+    include: { seller: true, category: true };
   }>[] = [];
   let reviews: Prisma.ReviewGetPayload<{ include: { reviewer: true } }>[] = [];
   try {
@@ -45,9 +45,9 @@ export default async function PublicProfilePage(props: {
   const rating = seller.ratingAvg ? Number(seller.ratingAvg.toString()) : null;
   return (
     <div className="space-y-8 pt-6">
-      <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+      <div className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl">{seller.username}</h1>
+          <h1 className="">{seller.username}</h1>
           <TrustBadge level={seller.trustLevel} />
           {seller.idVerified ? <Badge tone="green">ID verified</Badge> : <Badge tone="gray">ID not verified</Badge>}
         </div>
@@ -79,7 +79,7 @@ export default async function PublicProfilePage(props: {
         ) : (
           <ul className="space-y-3">
             {reviews.map((r) => (
-              <li key={r.id} className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+              <li key={r.id} className="rounded-[32px] border border-line bg-white p-4 shadow-sm">
                 <p className="text-sm font-bold">{r.rating}★ · {r.reviewer.username}</p>
                 {r.comment ? <p className="mt-1 text-sm text-gray-600">{r.comment}</p> : null}
               </li>

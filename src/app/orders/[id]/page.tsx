@@ -17,7 +17,7 @@ export default async function OrderDetailPage(props: {
   const db = getPrisma();
   if (!db) return <EmptyState title="Order unavailable" hint="Database not connected." />;
   let order: Prisma.OrderGetPayload<{
-    include: { listing: true; buyer: true; seller: true; review: true };
+    include: { listing: true, buyer: true, seller: true, review: true };
   }> | null = null;
   try {
     order = await db.order.findUnique({
@@ -51,13 +51,13 @@ export default async function OrderDetailPage(props: {
   return (
     <div className="space-y-6 pt-6">
       <div>
-        <h1 className="text-3xl">Deal #{order.dealNumber}</h1>
+        <h1 className="">Deal #{order.dealNumber}</h1>
         <p className="mt-1 text-sm text-gray-500">
           {order.listing.title} · {order.listing.platform}
         </p>
       </div>
 
-      <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+      <div className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
         <EscrowSteps current={order.escrowStep as EscrowStep} />
         <div className="mt-4 flex flex-wrap gap-2">
           <Badge tone="gray">{order.status.replaceAll("_", " ")}</Badge>
@@ -70,33 +70,33 @@ export default async function OrderDetailPage(props: {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-[32px] border border-line bg-white p-5 shadow-sm">
           <p className="text-sm text-gray-500">Price</p>
-          <p className="mt-1 text-xl font-black">{formatUSD(order.priceCents)}</p>
+          <p className="mt-1 text-xl font-bold">{formatUSD(order.priceCents)}</p>
         </div>
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-[32px] border border-line bg-white p-5 shadow-sm">
           <p className="text-sm text-gray-500">Total paid</p>
-          <p className="mt-1 text-xl font-black">{formatUSD(order.totalCents)}</p>
+          <p className="mt-1 text-xl font-bold">{formatUSD(order.totalCents)}</p>
         </div>
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-[32px] border border-line bg-white p-5 shadow-sm">
           <p className="text-sm text-gray-500">Seller payout</p>
-          <p className="mt-1 text-xl font-black text-brand">{formatUSD(order.sellerPayoutCents)}</p>
+          <p className="mt-1 text-xl font-bold text-brand">{formatUSD(order.sellerPayoutCents)}</p>
         </div>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-[32px] border border-line bg-white p-5 shadow-sm">
           <p className="text-sm font-bold text-gray-500">Buyer</p>
           <p className="mt-1 font-bold">{order.buyer.username}</p>
         </div>
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-[32px] border border-line bg-white p-5 shadow-sm">
           <p className="text-sm font-bold text-gray-500">Seller</p>
           <p className="mt-1 font-bold">{order.seller.username}</p>
         </div>
       </div>
 
       {order.review ? (
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-[32px] border border-line bg-white p-5 shadow-sm">
           <p className="text-sm font-bold text-gray-500">Review</p>
           <p className="mt-1 font-bold">{order.review.rating}★</p>
           {order.review.comment ? <p className="mt-1 text-sm">{order.review.comment}</p> : null}

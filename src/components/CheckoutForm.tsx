@@ -68,12 +68,12 @@ export default function CheckoutForm({
   };
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+    <div className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
       <h2 className="text-xl">Order summary</h2>
       <dl className="mt-4 space-y-2 text-sm">
         <div className="flex justify-between"><dt className="text-gray-500">Price</dt><dd className="font-bold">{formatUSD(priceCents)}</dd></div>
         <div className="flex justify-between"><dt className="text-gray-500">Buyer fee ({buyerLevel})</dt><dd className="font-bold">{formatUSD(buyerFeeCents)}</dd></div>
-        <div className="flex justify-between border-t border-gray-100 pt-2"><dt className="font-bold">Total</dt><dd className="text-lg font-black text-brand">{formatUSD(totalCents)}</dd></div>
+        <div className="flex justify-between border-t border-line pt-2"><dt className="font-bold">Total</dt><dd className="text-lg font-bold text-brand">{formatUSD(totalCents)}</dd></div>
       </dl>
       <label className="mt-5 block text-sm font-bold text-ink">
         Promo code
@@ -82,7 +82,7 @@ export default function CheckoutForm({
             value={promoCode}
             onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
             placeholder="FLIP10"
-            className="min-w-0 flex-1 rounded-lg border border-gray-200 px-3 py-2.5 text-sm uppercase outline-none focus:border-brand"
+            className="min-w-0 flex-1 rounded-full border border-gray-200 px-3 py-2.5 text-sm uppercase outline-none focus:border-brand"
           />
         </span>
       </label>

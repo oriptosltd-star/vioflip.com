@@ -16,7 +16,7 @@ export default async function CheckoutPage(props: {
   const db = getPrisma();
   if (!db) return <EmptyState title="Checkout unavailable" hint="Database not connected." />;
   let listing: Prisma.ListingGetPayload<{
-    include: { seller: true; category: true };
+    include: { seller: true, category: true };
   }> | null = null;
   try {
     listing = await db.listing.findUnique({
@@ -43,13 +43,13 @@ export default async function CheckoutPage(props: {
 
   return (
     <div className="w-full space-y-6 pt-6">
-      <h1 className="text-3xl">Checkout</h1>
-      <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+      <h1 className="">Checkout</h1>
+      <div className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
         <p className="text-lg font-bold">{listing.title}</p>
         <p className="mt-1 text-sm text-gray-500">
           {listing.category.name} · {listing.seller.username}
         </p>
-        <p className="mt-2 text-2xl font-black text-brand">{formatUSD(listing.priceCents)}</p>
+        <p className="mt-2 text-2xl font-bold text-brand">{formatUSD(listing.priceCents)}</p>
       </div>
       {!user ? (
         <p className="rounded-xl bg-brandsoft px-4 py-3 text-sm font-bold text-brand">

@@ -1,7 +1,7 @@
 export default function PrivacyPage() {
   return (
     <div className="mx-auto w-full max-w-4xl space-y-6 pt-6">
-      <h1 className="text-3xl">Privacy</h1>
+      <h1 className="">Privacy</h1>
       <section className="space-y-3 text-sm leading-relaxed text-gray-700">
         <p><strong className="text-ink">1. Data we keep.</strong> Account details, listings, orders, wallet transactions, chats and reviews needed to run the marketplace.</p>
         <p><strong className="text-ink">2. ID verification.</strong> ID checks run through Didit. We store the verification status, not your ID documents.</p>

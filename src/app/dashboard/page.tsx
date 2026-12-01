@@ -22,7 +22,7 @@ export default async function DashboardPage(props: {
   if (!user) {
     return (
       <div className="pt-6">
-        <h1 className="mb-6 text-3xl">Dashboard</h1>
+        <h1 className="mb-6">Dashboard</h1>
         <EmptyState title="Sign in to see your dashboard" actionHref="/auth/signin" actionLabel="Sign in" />
       </div>
     );
@@ -51,7 +51,7 @@ export default async function DashboardPage(props: {
   if (!me) {
     return (
       <div className="pt-6">
-        <h1 className="mb-6 text-3xl">Dashboard</h1>
+        <h1 className="mb-6">Dashboard</h1>
         <EmptyState title="Profile not found" hint="Your account record is missing." />
       </div>
     );
@@ -65,31 +65,31 @@ export default async function DashboardPage(props: {
   return (
     <div className="space-y-6 pt-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl">Dashboard</h1>
-        <Link href="/sell" className="rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0063d6]">
+        <h1 className="">Dashboard</h1>
+        <Link href="/sell" className="rounded-full bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0063d6]">
           + New listing
         </Link>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-[32px] border border-line bg-white p-5 shadow-sm">
           <p className="text-sm text-gray-500">Sales ({range.label})</p>
-          <p className="mt-1 text-2xl font-black">{formatUSD(earnings)}</p>
+          <p className="mt-1 text-2xl font-bold">{formatUSD(earnings)}</p>
           <p className="text-sm text-gray-500">{completed.length} completed deals</p>
         </div>
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-[32px] border border-line bg-white p-5 shadow-sm">
           <p className="text-sm text-gray-500">Wallet</p>
-          <p className="mt-1 text-2xl font-black text-brand">{formatUSD(me.walletBalanceCents)}</p>
+          <p className="mt-1 text-2xl font-bold text-brand">{formatUSD(me.walletBalanceCents)}</p>
           <Link href="/wallet" className="text-sm font-bold">Top up</Link>
         </div>
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-[32px] border border-line bg-white p-5 shadow-sm">
           <p className="text-sm text-gray-500">Trust level</p>
           <div className="mt-2"><TrustBadge level={me.trustLevel} /></div>
           <p className="mt-1 text-sm text-gray-500">{me.completedDeals} deals · {me.ratingAvg ? `${Number(me.ratingAvg.toString()).toFixed(1)}★` : "no rating"}</p>
         </div>
-        <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <div className="rounded-[32px] border border-line bg-white p-5 shadow-sm">
           <p className="text-sm text-gray-500">Shop insights ({range.label})</p>
-          <p className="mt-1 text-2xl font-black">{views} views</p>
+          <p className="mt-1 text-2xl font-bold">{views} views</p>
           <p className="text-sm text-gray-500">{chats} chats · {sales.length} orders</p>
         </div>
       </div>
@@ -99,14 +99,14 @@ export default async function DashboardPage(props: {
           <Link
             key={r.value}
             href={`/dashboard?range=${r.value}`}
-            className={`rounded-lg px-3 py-2 text-sm font-bold ${r.value === range.value ? "bg-brand text-white" : "bg-gray-100 text-ink"}`}
+            className={`rounded-full px-3 py-2 text-sm font-bold ${r.value === range.value ? "bg-brand text-white" : "bg-gray-100 text-ink"}`}
           >
             {r.label}
           </Link>
         ))}
       </div>
 
-      <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+      <div className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
         <h2 className="mb-4 text-xl">My listings</h2>
         {myListings.length === 0 ? (
           <EmptyState title="No listings yet" actionHref="/sell" actionLabel="Create a listing" />
@@ -117,7 +117,7 @@ export default async function DashboardPage(props: {
                 <Link href={`/listing/${l.id}`} className="font-bold text-ink">{l.title}</Link>
                 <span className="flex items-center gap-2">
                   <Badge tone={l.status === "live" ? "green" : "gray"}>{l.status}</Badge>
-                  <span className="font-black text-brand">{formatUSD(l.priceCents)}</span>
+                  <span className="font-bold text-brand">{formatUSD(l.priceCents)}</span>
                   <span className="text-sm text-gray-500">{l.views} views</span>
                 </span>
               </li>

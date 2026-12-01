@@ -22,7 +22,7 @@ export default async function AdminSettingsPage() {
 
   return (
     <div>
-      <h2 className="text-2xl font-black italic">Settings</h2>
+      <h2 className="text-2xl font-bold italic">Settings</h2>
       <div className="mt-4 w-full">
         <SettingsForm initial={initial} />
       </div>

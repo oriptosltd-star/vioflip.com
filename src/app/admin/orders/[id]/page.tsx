@@ -29,11 +29,11 @@ export default async function AdminOrderDetailPage({
       <Link href="/admin/orders" className="text-sm font-bold text-[#0077FE]">
         ← Orders
       </Link>
-      <h2 className="mt-2 text-2xl font-black italic">Deal #{order.dealNumber}</h2>
+      <h2 className="mt-2 text-2xl font-bold italic">Deal #{order.dealNumber}</h2>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-lg border border-[#1B2530]/10 p-4">
-          <h3 className="text-sm font-black italic">Deal</h3>
+        <div className="rounded-full border border-[#1B2530]/10 p-4">
+          <h3 className="text-sm font-bold italic">Deal</h3>
           <dl className="mt-2 space-y-1 text-sm">
             <div className="flex justify-between"><dt>Status</dt><dd className="font-bold">{order.status}</dd></div>
             <div className="flex justify-between"><dt>Escrow step</dt><dd className="font-bold">{order.escrowStep}</dd></div>
@@ -52,8 +52,8 @@ export default async function AdminOrderDetailPage({
           </dl>
         </div>
 
-        <div className="rounded-lg border border-[#1B2530]/10 p-4">
-          <h3 className="text-sm font-black italic">Listing</h3>
+        <div className="rounded-full border border-[#1B2530]/10 p-4">
+          <h3 className="text-sm font-bold italic">Listing</h3>
           <dl className="mt-2 space-y-1 text-sm">
             <div className="flex justify-between"><dt>Title</dt><dd className="font-bold">{order.listing.title}</dd></div>
             <div className="flex justify-between"><dt>Platform</dt><dd>{order.listing.platform}</dd></div>
@@ -61,7 +61,7 @@ export default async function AdminOrderDetailPage({
             <div className="flex justify-between"><dt>Buyer</dt><dd>{order.buyer.username} ({order.buyer.trustLevel})</dd></div>
             <div className="flex justify-between"><dt>Seller</dt><dd>{order.seller.username} ({order.seller.trustLevel})</dd></div>
           </dl>
-          <h3 className="mt-4 text-sm font-black italic">Handover</h3>
+          <h3 className="mt-4 text-sm font-bold italic">Handover</h3>
           {order.handover ? (
             <dl className="mt-2 space-y-1 text-sm">
               <div className="flex justify-between"><dt>Type</dt><dd className="font-bold">{order.handover.handoverType}</dd></div>
@@ -73,7 +73,7 @@ export default async function AdminOrderDetailPage({
           )}
           {order.review && (
             <>
-              <h3 className="mt-4 text-sm font-black italic">Review</h3>
+              <h3 className="mt-4 text-sm font-bold italic">Review</h3>
               <p className="mt-1 text-sm">
                 {order.review.rating}/5 — {order.review.comment ?? "No comment"}
               </p>
@@ -82,11 +82,11 @@ export default async function AdminOrderDetailPage({
         </div>
       </div>
 
-      <h3 className="mt-6 text-sm font-black italic">Wallet ledger</h3>
+      <h3 className="mt-6 text-sm font-bold italic">Wallet ledger</h3>
       {order.walletTransactions.length === 0 ? (
         <p className="mt-2 text-sm text-[#1B2530]/60">No transactions.</p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-[32px] border border-line bg-white shadow-sm">
         <table className="mt-2 w-full min-w-[720px] text-left text-sm">
           <thead>
             <tr className="border-b text-xs uppercase text-[#1B2530]/60">

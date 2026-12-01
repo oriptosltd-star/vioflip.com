@@ -74,10 +74,10 @@ export default function WalletForms() {
     );
   };
 
-  const inputCls = "w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm text-ink outline-none focus:border-brand";
+  const inputCls = "w-full rounded-full border border-gray-200 px-3 py-2.5 text-sm text-ink outline-none focus:border-brand";
   return (
     <div className="space-y-4">
-      <form onSubmit={topupSubmit} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+      <form onSubmit={topupSubmit} className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
         <h2 className="text-xl">Top up — USDT (BEP20)</h2>
         <label className="mt-4 block text-sm font-bold text-ink">
           Amount (USD)
@@ -95,7 +95,7 @@ export default function WalletForms() {
         ) : null}
       </form>
 
-      <form onSubmit={txidSubmit} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+      <form onSubmit={txidSubmit} className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
         <h2 className="text-xl">Wrong amount? Paste TXID</h2>
         <label className="mt-4 block text-sm font-bold text-ink">
           Transaction ID
@@ -106,7 +106,7 @@ export default function WalletForms() {
         </div>
       </form>
 
-      <form onSubmit={withdrawSubmit} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+      <form onSubmit={withdrawSubmit} className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
         <h2 className="text-xl">Withdraw — free</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <label className="block text-sm font-bold text-ink">

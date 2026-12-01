@@ -34,7 +34,7 @@ export default async function AdminListingsPage({
 
   return (
     <div>
-      <h2 className="text-2xl font-black italic">Listings</h2>
+      <h2 className="text-2xl font-bold italic">Listings</h2>
       <form method="get" className="mt-4 flex flex-wrap gap-2">
         <select
           name="status"
@@ -62,7 +62,7 @@ export default async function AdminListingsPage({
       {listings.length === 0 ? (
         <p className="mt-6 text-sm text-[#1B2530]/60">No listings found.</p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-[32px] border border-line bg-white shadow-sm">
         <table className="mt-4 w-full min-w-[720px] text-left text-sm">
           <thead>
             <tr className="border-b text-xs uppercase text-[#1B2530]/60">

@@ -24,7 +24,7 @@ export default async function AdminTicketsPage({
 
   return (
     <div>
-      <h2 className="text-2xl font-black italic">Support tickets</h2>
+      <h2 className="text-2xl font-bold italic">Support tickets</h2>
       <form method="get" className="mt-4 flex flex-wrap gap-2">
         <select
           name="status"
@@ -46,7 +46,7 @@ export default async function AdminTicketsPage({
       ) : (
         <div className="mt-4 space-y-3">
           {tickets.map((t: any) => (
-            <div key={t.id} className="rounded-lg border border-[#1B2530]/10 p-4">
+            <div key={t.id} className="rounded-full border border-[#1B2530]/10 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span className="font-bold">{t.subject}</span>

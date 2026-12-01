@@ -16,11 +16,11 @@ function Card({
       <div className="text-xs font-bold uppercase tracking-wide text-[#1B2530]/60">
         {label}
       </div>
-      <div className="mt-1 text-2xl font-black italic text-[#1B2530]">{value}</div>
+      <div className="mt-1 text-2xl font-bold italic text-[#1B2530]">{value}</div>
     </>
   );
   return (
-    <div className="rounded-lg border border-[#1B2530]/10 bg-white p-4 shadow-sm">
+    <div className="rounded-full border border-[#1B2530]/10 bg-white p-4 shadow-sm">
       {href ? <Link href={href}>{inner}</Link> : inner}
     </div>
   );
@@ -72,7 +72,7 @@ export default async function AdminOverviewPage() {
 
   return (
     <div>
-      <h2 className="text-2xl font-black italic">Overview</h2>
+      <h2 className="text-2xl font-bold italic">Overview</h2>
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         <Card label="Gross volume" value={formatUSD(volumeAgg._sum.totalCents ?? 0)} />
         <Card

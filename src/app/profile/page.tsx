@@ -12,7 +12,7 @@ export default async function OwnProfilePage() {
   if (!user) {
     return (
       <div className="pt-6">
-        <h1 className="mb-6 text-3xl">Profile</h1>
+        <h1 className="mb-6">Profile</h1>
         <EmptyState title="Sign in to see your profile" actionHref="/auth/signin" actionLabel="Sign in" />
       </div>
     );
@@ -29,7 +29,7 @@ export default async function OwnProfilePage() {
   if (!me) {
     return (
       <div className="pt-6">
-        <h1 className="mb-6 text-3xl">Profile</h1>
+        <h1 className="mb-6">Profile</h1>
         <EmptyState title="Profile not found" hint="Your account record is missing." />
       </div>
     );
@@ -41,7 +41,7 @@ export default async function OwnProfilePage() {
   return (
     <div className="w-full space-y-6 pt-6">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-3xl">{me.username}</h1>
+        <h1 className="">{me.username}</h1>
         <TrustBadge level={me.trustLevel} />
       </div>
       <p className="text-sm text-gray-600">

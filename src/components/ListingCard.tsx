@@ -37,7 +37,7 @@ export default function ListingCard({ listing }: { listing: ListingCardData }) {
   return (
     <Link
       href={`/listing/${listing.id}`}
-      className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition hover:shadow-md"
+      className="group overflow-hidden rounded-[32px] border border-line bg-white transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(27,37,48,0.10)]"
     >
       <div className="relative aspect-[16/10] bg-brandsoft">
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -54,8 +54,8 @@ export default function ListingCard({ listing }: { listing: ListingCardData }) {
       </div>
       <div className="p-4">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-base normal-case not-italic">{listing.title}</h3>
-          <span className="shrink-0 text-lg font-black text-brand">{formatUSD(listing.priceCents)}</span>
+          <h3 className="text-base font-semibold normal-case not-italic tracking-normal">{listing.title}</h3>
+          <span className="shrink-0 text-lg font-semibold text-brand">{formatUSD(listing.priceCents)}</span>
         </div>
         <p className="mt-1 text-sm text-gray-500">
           {listing.category.name} · {formatCompact(listing.followers)} followers
@@ -68,7 +68,7 @@ export default function ListingCard({ listing }: { listing: ListingCardData }) {
             <Badge tone="gray">{formatUSD(listing.monthlyIncomeCents)}/mo</Badge>
           ) : null}
         </div>
-        <div className="mt-3 flex items-center justify-between border-t border-gray-100 pt-3">
+        <div className="mt-3 flex items-center justify-between border-t border-line pt-3">
           <span className="text-sm font-semibold text-ink">{listing.seller.username}</span>
           <TrustBadge level={listing.seller.trustLevel} />
         </div>

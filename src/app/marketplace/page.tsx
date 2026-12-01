@@ -70,7 +70,7 @@ export default async function MarketplacePage(props: {
 
   let categories: { id: string; slug: string; name: string }[] = [];
   let listings: Prisma.ListingGetPayload<{
-    include: { seller: true; category: true };
+    include: { seller: true, category: true };
   }>[] = [];
   let total = 0;
   if (db) {
@@ -104,15 +104,15 @@ export default async function MarketplacePage(props: {
   }
 
   const totalPages = Math.max(1, Math.ceil(total / limit));
-  const inputCls = "w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-ink outline-none focus:border-brand";
+  const inputCls = "w-full rounded-full border border-gray-200 px-3 py-2 text-sm text-ink outline-none focus:border-brand";
 
   return (
     <div className="space-y-6 pt-6">
-      <h1 className="text-3xl">Marketplace</h1>
+      <h1 className="">Marketplace</h1>
       <SearchBar defaultValue={sp.q ?? ""} />
 
       <div className="grid gap-6 lg:grid-cols-[260px_1fr]">
-        <form method="get" action="/marketplace" className="h-fit space-y-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
+        <form method="get" action="/marketplace" className="h-fit space-y-4 rounded-[32px] border border-line bg-white p-5 shadow-sm">
           <input type="hidden" name="q" value={sp.q ?? ""} />
           <label className="block text-sm font-bold text-ink">
             Category
@@ -162,7 +162,7 @@ export default async function MarketplacePage(props: {
             <input type="checkbox" name="verified" value="1" defaultChecked={sp.verified === "1"} className="h-4 w-4 accent-[#0077FE]" />
             Ownership verified only
           </label>
-          <button type="submit" className="w-full rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0063d6]">
+          <button type="submit" className="w-full rounded-full bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0063d6]">
             Apply filters
           </button>
           <Link href="/marketplace" className="block text-center text-sm font-bold">
@@ -186,10 +186,10 @@ export default async function MarketplacePage(props: {
           {totalPages > 1 ? (
             <div className="mt-6 flex items-center justify-center gap-2">
               {page > 1 ? (
-                <Link href={pageHref(sp, page - 1)} className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-bold text-ink">Previous</Link>
+                <Link href={pageHref(sp, page - 1)} className="rounded-full border border-gray-200 px-4 py-2 text-sm font-bold text-ink">Previous</Link>
               ) : null}
               {page < totalPages ? (
-                <Link href={pageHref(sp, page + 1)} className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-bold text-ink">Next</Link>
+                <Link href={pageHref(sp, page + 1)} className="rounded-full border border-gray-200 px-4 py-2 text-sm font-bold text-ink">Next</Link>
               ) : null}
             </div>
           ) : null}

@@ -30,7 +30,7 @@ export function Button({
   disabled?: boolean;
   className?: string;
 }) {
-  const cls = `inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold transition disabled:opacity-50 ${VARIANTS[variant]} ${className}`;
+  const cls = `inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:opacity-50 ${VARIANTS[variant]} ${className}`;
   if (href) {
     return (
       <Link href={href} className={cls}>
@@ -88,13 +88,13 @@ export function Modal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
       <div
-        className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+        className="w-full max-w-md rounded-[32px] bg-white p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between">
           <h3 className="text-lg">{title}</h3>
-          <button onClick={onClose} className="rounded-lg px-2 py-1 text-xl font-bold text-gray-500 hover:bg-gray-100" aria-label="Close">
-            ×
+          <button onClick={onClose} className="flex h-9 w-9 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100" aria-label="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" className="h-5 w-5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
         </div>
         {children}
@@ -115,8 +115,8 @@ export function EmptyState({
   actionLabel?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-gray-300 px-6 py-12 text-center">
-      <p className="text-lg font-bold text-ink">{title}</p>
+    <div className="rounded-[32px] border border-dashed border-gray-300 px-6 py-12 text-center">
+      <p className="text-lg font-semibold text-ink">{title}</p>
       {hint ? <p className="mt-1 text-sm text-gray-500">{hint}</p> : null}
       {actionHref && actionLabel ? (
         <div className="mt-4">
@@ -137,11 +137,11 @@ export function SectionTitle({
   linkLabel?: string;
 }) {
   return (
-    <div className="mb-4 flex items-end justify-between">
-      <h2 className="text-2xl">{title}</h2>
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
+      <h2 className="!text-[2rem] sm:!text-4xl">{title}</h2>
       {href && linkLabel ? (
-        <Link href={href} className="text-sm font-bold">
-          {linkLabel}
+        <Link href={href} className="text-sm font-semibold">
+          {linkLabel} →
         </Link>
       ) : null}
     </div>

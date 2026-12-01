@@ -99,8 +99,8 @@ export default function MessagesShell() {
   const selected = chats.find((c) => c.id === selectedId) ?? null;
   return (
     <div className="grid gap-4 md:grid-cols-[300px_1fr]">
-      <div className="rounded-2xl border border-gray-100 bg-white shadow-sm">
-        <p className="border-b border-gray-100 px-4 py-3 text-sm font-bold">Chats</p>
+      <div className="rounded-[32px] border border-line bg-white shadow-sm">
+        <p className="border-b border-line px-4 py-3 text-sm font-bold">Chats</p>
         {chats.length === 0 ? (
           <p className="px-4 py-6 text-sm text-gray-500">No chats yet.</p>
         ) : (
@@ -118,12 +118,12 @@ export default function MessagesShell() {
             ))}
           </ul>
         )}
-        <p className="border-t border-gray-100 px-4 py-3 text-xs text-gray-500">Contact details are hidden in chat.</p>
+        <p className="border-t border-line px-4 py-3 text-xs text-gray-500">Contact details are hidden in chat.</p>
       </div>
-      <div className="flex min-h-[480px] flex-col rounded-2xl border border-gray-100 bg-white shadow-sm">
+      <div className="flex min-h-[480px] flex-col rounded-[32px] border border-line bg-white shadow-sm">
         {selected ? (
           <>
-            <p className="border-b border-gray-100 px-4 py-3 text-sm font-bold">
+            <p className="border-b border-line px-4 py-3 text-sm font-bold">
               {selected.otherUsername ?? selected.title ?? "Chat"}
             </p>
             <div className="flex-1 space-y-2 overflow-y-auto px-4 py-4">
@@ -134,7 +134,7 @@ export default function MessagesShell() {
                   const mine = meId !== null && m.senderId === meId;
                   return (
                     <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-                      <div className={`max-w-[75%] rounded-2xl px-3 py-2 text-sm ${mine ? "bg-brand text-white" : "bg-gray-100 text-ink"}`}>
+                      <div className={`max-w-[75%] rounded-[32px] px-3 py-2 text-sm ${mine ? "bg-brand text-white" : "bg-gray-100 text-ink"}`}>
                         {m.body}
                       </div>
                     </div>
@@ -142,12 +142,12 @@ export default function MessagesShell() {
                 })
               )}
             </div>
-            <form onSubmit={send} className="flex gap-2 border-t border-gray-100 p-3">
+            <form onSubmit={send} className="flex gap-2 border-t border-line p-3">
               <input
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 placeholder="Message…"
-                className="min-w-0 flex-1 rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-brand"
+                className="min-w-0 flex-1 rounded-full border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-brand"
               />
               <Button type="submit" disabled={sending || !draft.trim()}>Send</Button>
             </form>

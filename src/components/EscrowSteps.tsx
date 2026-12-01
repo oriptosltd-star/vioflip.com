@@ -24,7 +24,7 @@ export default function EscrowSteps({
           <li key={step} className="flex flex-1 items-start gap-3 sm:flex-col sm:gap-2">
             <div className="flex items-center gap-3 sm:w-full">
               <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-black ${
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${
                   done
                     ? "bg-brand text-white"
                     : active
@@ -32,7 +32,11 @@ export default function EscrowSteps({
                       : "bg-gray-100 text-gray-500"
                 }`}
               >
-                {done ? "✓" : i + 1}
+                {done ? (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                ) : (
+                  String(i + 1).padStart(2, "0")
+                )}
               </span>
               <span className="hidden h-0.5 flex-1 bg-gray-200 sm:block" aria-hidden />
             </div>

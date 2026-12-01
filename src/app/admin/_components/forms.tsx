@@ -226,7 +226,7 @@ export function SettingsForm({ initial }: { initial: SettingsShape }) {
         <input className={inputCls} value={form.dispute_sla} onChange={set("dispute_sla")} />
       </label>
       <div>
-        <h3 className="mb-2 text-sm font-black italic text-[#1B2530]">Fees %</h3>
+        <h3 className="mb-2 text-sm font-bold italic text-[#1B2530]">Fees %</h3>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {num("fee_new_seller_pct", "New seller")}
           {num("fee_new_buyer_pct", "New buyer")}

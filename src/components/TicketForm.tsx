@@ -30,9 +30,9 @@ export default function TicketForm() {
     }
   };
 
-  const inputCls = "w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm text-ink outline-none focus:border-brand";
+  const inputCls = "w-full rounded-full border border-gray-200 px-3 py-2.5 text-sm text-ink outline-none focus:border-brand";
   return (
-    <form onSubmit={submit} className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+    <form onSubmit={submit} className="rounded-[32px] border border-line bg-white p-6 shadow-sm">
       <h2 className="text-xl">Support ticket</h2>
       <div className="mt-4 space-y-3">
         <label className="block text-sm font-bold text-ink">

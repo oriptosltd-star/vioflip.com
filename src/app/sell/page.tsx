@@ -21,14 +21,14 @@ export default async function SellPage() {
   if (categories.length === 0) {
     return (
       <div className="pt-6">
-        <h1 className="mb-6 text-3xl">Sell an account</h1>
+        <h1 className="mb-6">Sell an account</h1>
         <EmptyState title="Categories not ready yet" hint="Categories appear once the catalogue is seeded." />
       </div>
     );
   }
   return (
     <div className="w-full space-y-6 pt-6">
-      <h1 className="text-3xl">Sell an account</h1>
+      <h1 className="">Sell an account</h1>
       <p className="text-sm text-gray-500">Free to list. Fee only when a deal completes.</p>
       <SellForm categories={categories} />
     </div>

@@ -31,7 +31,7 @@ export default async function AdminLayout({
     <div className="min-h-screen bg-white text-[#1B2530]">
       <header className="border-b border-[#1B2530]/10 bg-[#1B2530] px-4 py-3 text-white">
         <div className="flex items-center justify-between gap-3">
-          <h1 className="shrink-0 text-lg font-black italic">Vio Flip — Admin</h1>
+          <h1 className="vf-logo shrink-0 text-lg text-white">Vio Flip — Admin</h1>
           <span className="min-w-0 truncate text-xs opacity-80">{admin.email}</span>
         </div>
         <nav className="mt-3 flex flex-wrap gap-1">

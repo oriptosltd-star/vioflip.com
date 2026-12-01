@@ -15,11 +15,11 @@ export default async function AdminReviewsPage() {
 
   return (
     <div>
-      <h2 className="text-2xl font-black italic">Reviews</h2>
+      <h2 className="text-2xl font-bold italic">Reviews</h2>
       {reviews.length === 0 ? (
         <p className="mt-6 text-sm text-[#1B2530]/60">No reviews yet.</p>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-[32px] border border-line bg-white shadow-sm">
         <table className="mt-4 w-full min-w-[720px] text-left text-sm">
           <thead>
             <tr className="border-b text-xs uppercase text-[#1B2530]/60">

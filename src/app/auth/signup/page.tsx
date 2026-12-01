@@ -41,10 +41,10 @@ export default function SignUpPage() {
     }
   };
 
-  const inputCls = "w-full rounded-lg border border-gray-200 px-3 py-2.5 text-sm text-ink outline-none focus:border-brand";
+  const inputCls = "w-full rounded-full border border-gray-200 px-3 py-2.5 text-sm text-ink outline-none focus:border-brand";
   return (
     <div className="mx-auto max-w-md space-y-6 pt-6">
-      <h1 className="text-3xl">Sign up</h1>
+      <h1 className="">Sign up</h1>
       <Button
         variant="dark"
         className="w-full"
@@ -57,7 +57,7 @@ export default function SignUpPage() {
         OR
         <span className="h-px flex-1 bg-gray-200" />
       </div>
-      <form onSubmit={submit} className="space-y-3 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+      <form onSubmit={submit} className="space-y-3 rounded-[32px] border border-line bg-white p-6 shadow-sm">
         <label className="block text-sm font-bold text-ink">
           Username
           <input name="username" required minLength={3} maxLength={30} className={`${inputCls} mt-1`} />
