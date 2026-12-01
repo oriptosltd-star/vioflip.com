@@ -18,7 +18,8 @@ export default async function AdminCategoriesPage() {
       {categories.length === 0 ? (
         <p className="mt-6 text-sm text-[#1B2530]/60">No categories yet.</p>
       ) : (
-        <table className="mt-4 w-full text-left text-sm">
+        <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white shadow-sm">
+        <table className="mt-4 w-full min-w-[720px] text-left text-sm">
           <thead>
             <tr className="border-b text-xs uppercase text-[#1B2530]/60">
               <th className="py-2 pr-2">Name</th>
@@ -59,6 +60,7 @@ export default async function AdminCategoriesPage() {
             ))}
           </tbody>
         </table>
+        </div>
       )}
     </div>
   );

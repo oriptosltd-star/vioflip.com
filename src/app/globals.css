@@ -23,6 +23,12 @@
 }
 
 @layer base {
+  html,
+  body {
+    /* Safety net: no page-level horizontal scroll from any stray element.
+       `clip` (not `hidden`) keeps position:sticky working. */
+    overflow-x: clip;
+  }
   html {
     scroll-behavior: smooth;
   }

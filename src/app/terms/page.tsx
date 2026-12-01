@@ -1,6 +1,6 @@
 export default function TermsPage() {
   return (
-    <div className="mx-auto max-w-2xl space-y-6 pt-6">
+    <div className="mx-auto w-full max-w-4xl space-y-6 pt-6">
       <h1 className="text-3xl">Terms</h1>
       <section className="space-y-3 text-sm leading-relaxed text-gray-700">
         <p><strong className="text-ink">1. Escrow.</strong> All deals go through Vio Flip escrow. Buyer funds are locked until the buyer confirms or the deal is resolved.</p>

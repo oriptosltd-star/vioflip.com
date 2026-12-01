@@ -4,7 +4,7 @@ import Link from "next/link";
 export default function Footer() {
   return (
     <footer className="bg-ink text-white">
-      <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-12 sm:grid-cols-4 sm:px-6">
+      <div className="grid w-full gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div>
           <Image src="/logo-vio-flip-dark.png" alt="Vio Flip" width={150} height={40} className="h-9 w-auto" />
           <p className="mt-3 text-sm text-gray-400">Buy &amp; sell social accounts. Escrow protected.</p>
@@ -37,7 +37,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-7xl px-4 py-4 text-xs text-gray-500 sm:px-6">
+        <p className="w-full px-4 py-4 text-xs text-gray-500 sm:px-6 lg:px-8">
           © 2026 Vio Flip. Escrow protected. Disputes handled 24/7.
         </p>
       </div>

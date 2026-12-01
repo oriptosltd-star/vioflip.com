@@ -175,7 +175,7 @@ export default async function MarketplacePage(props: {
             {total} listing{total === 1 ? "" : "s"} · Page {page} of {totalPages}
           </p>
           {listings.length > 0 ? (
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {listings.map((l) => (
                 <ListingCard key={l.id} listing={l} />
               ))}

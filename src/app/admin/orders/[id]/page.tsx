@@ -86,7 +86,8 @@ export default async function AdminOrderDetailPage({
       {order.walletTransactions.length === 0 ? (
         <p className="mt-2 text-sm text-[#1B2530]/60">No transactions.</p>
       ) : (
-        <table className="mt-2 w-full text-left text-sm">
+        <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-white shadow-sm">
+        <table className="mt-2 w-full min-w-[720px] text-left text-sm">
           <thead>
             <tr className="border-b text-xs uppercase text-[#1B2530]/60">
               <th className="py-2 pr-2">Type</th>
@@ -108,6 +109,7 @@ export default async function AdminOrderDetailPage({
             ))}
           </tbody>
         </table>
+        </div>
       )}
 
       <div className="mt-6 flex flex-wrap gap-2">

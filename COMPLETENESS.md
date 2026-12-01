@@ -77,3 +77,22 @@ supervisor audit passed; push is pending GitHub write approval.
 - Local smoke test (no DB): / 200 0.26s, /marketplace 200 0.09s,
   /fees 200, /how-it-works 200, /listing/does-not-exist 200 (EmptyState),
   /admin 307 (sign-in redirect), /no-such-page 404. tsc 0, next build 0.
+
+## Responsive + full-width — 2026-12-01
+- Root layout `main`, Header, Footer, admin layout: `max-w-7xl`/`max-w-6xl`
+  caps removed — full viewport width with `px-4 sm:px-6 lg:px-8`.
+- Fees/Help/How-it-works/Sell/Profile/Checkout + admin settings: `max-w-2xl`
+  removed (full width). Terms/Privacy widened to `max-w-4xl` (long legal
+  text — readability exception). Auth forms stay `max-w-md` (centered forms).
+- Grids scale up: featured `2xl:grid-cols-5`, categories `xl:grid-cols-6`,
+  marketplace `2xl:grid-cols-4`; listing thumbnails `grid-cols-2 sm:grid-cols-4`.
+- All 12 `<table>`s (11 admin + fees) wrapped in `overflow-x-auto` with
+  `min-w-[720px]` (fees `min-w-[560px]`) — no page-level horizontal overflow.
+- Hero now uses the responsive banner art: `<picture>` serves
+  `public/banners/hero-mobile.png` under 640px, `hero-desktop.png` above
+  (aspect-square mobile, `aspect-[16/7]` desktop, object-cover).
+- `globals.css`: `overflow-x: clip` on html/body as a safety net (keeps
+  `position: sticky` working).
+- Verified headless Chrome (puppeteer-core): 30 checks — 10 pages x 390/768/
+  1440px, scrollWidth == innerWidth everywhere, no overflow; mobile menu
+  opens with all links. tsc 0, next build 0 (51 routes).

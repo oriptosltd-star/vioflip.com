@@ -59,18 +59,29 @@ export default async function Home() {
 
   return (
     <div className="space-y-12 pt-6">
-      {/* Hero */}
-      <section className="rounded-3xl bg-ink px-6 py-12 text-white sm:px-12">
-        <h1 className="max-w-2xl text-4xl leading-tight sm:text-5xl">
+      {/* Hero — responsive banner art (desktop 16:9, mobile square) */}
+      <section className="overflow-hidden rounded-3xl">
+        <picture>
+          <source media="(max-width: 639px)" srcSet="/banners/hero-mobile.png" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/banners/hero-desktop.png"
+            alt="Vio Flip — Buy, sell, flip social accounts"
+            className="aspect-square w-full object-cover sm:aspect-[16/7]"
+          />
+        </picture>
+      </section>
+
+      {/* Hero content */}
+      <section className="space-y-4">
+        <h1 className="text-4xl leading-tight sm:text-5xl">
           Buy &amp; sell social accounts.
         </h1>
-        <p className="mt-3 max-w-xl text-base font-semibold text-gray-300">
+        <p className="text-base font-semibold text-gray-500">
           Escrow protected. 3-day delivery. 14-day cover.
         </p>
-        <div className="mt-6">
-          <SearchBar />
-        </div>
-        <div className="mt-6 flex flex-wrap gap-2">
+        <SearchBar />
+        <div className="flex flex-wrap gap-2">
           <Link href="/marketplace" className="rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0063d6]">
             Browse marketplace
           </Link>
@@ -126,7 +137,7 @@ export default async function Home() {
       <section>
         <SectionTitle title="Featured listings" href="/marketplace" linkLabel="View all" />
         {listings.length > 0 ? (
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
             {listings.map((l) => (
               <ListingCard key={l.id} listing={l} />
             ))}

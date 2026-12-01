@@ -41,7 +41,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="min-h-screen bg-white font-sans text-ink antialiased">
         <SessionProvider>
           <Header />
-          <main className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6">
+          <main className="w-full px-4 pb-16 sm:px-6 lg:px-8">
             {maintenance ? (
               <div className="mx-auto max-w-lg pt-24 text-center">
                 <h1 className="text-3xl">Vio Flip is under maintenance</h1>

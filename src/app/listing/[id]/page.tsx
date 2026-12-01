@@ -60,7 +60,7 @@ export default async function ListingDetailPage(props: {
             )}
           </div>
           {listing.screenshots.length > 1 ? (
-            <div className="mt-3 grid grid-cols-4 gap-2">
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
               {listing.screenshots.slice(1, 5).map((s, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img key={i} src={s} alt={`Screenshot ${i + 2}`} className="aspect-[4/3] w-full rounded-xl object-cover" loading="lazy" />

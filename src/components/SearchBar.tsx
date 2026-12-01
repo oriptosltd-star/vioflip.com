@@ -14,7 +14,7 @@ export default function SearchBar({
   const [q, setQ] = useState(defaultValue);
   return (
     <form
-      className="flex w-full max-w-2xl gap-2"
+      className="flex w-full gap-2"
       onSubmit={(e) => {
         e.preventDefault();
         router.push(`/marketplace?q=${encodeURIComponent(q.trim())}`);

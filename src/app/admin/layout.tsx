@@ -30,9 +30,9 @@ export default async function AdminLayout({
   return (
     <div className="min-h-screen bg-white text-[#1B2530]">
       <header className="border-b border-[#1B2530]/10 bg-[#1B2530] px-4 py-3 text-white">
-        <div className="flex items-center justify-between">
-          <h1 className="text-lg font-black italic">Vio Flip — Admin</h1>
-          <span className="text-xs opacity-80">{admin.email}</span>
+        <div className="flex items-center justify-between gap-3">
+          <h1 className="shrink-0 text-lg font-black italic">Vio Flip — Admin</h1>
+          <span className="min-w-0 truncate text-xs opacity-80">{admin.email}</span>
         </div>
         <nav className="mt-3 flex flex-wrap gap-1">
           {TABS.map((tab) => (
@@ -46,7 +46,7 @@ export default async function AdminLayout({
           ))}
         </nav>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-6">{children}</main>
+      <main className="w-full px-4 py-6 sm:px-6 lg:px-8">{children}</main>
     </div>
   );
 }

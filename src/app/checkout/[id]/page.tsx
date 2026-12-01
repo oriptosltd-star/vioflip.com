@@ -42,7 +42,7 @@ export default async function CheckoutPage(props: {
   const totalCents = buyerTotalCents(listing.priceCents, buyerLevel);
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 pt-6">
+    <div className="w-full space-y-6 pt-6">
       <h1 className="text-3xl">Checkout</h1>
       <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
         <p className="text-lg font-bold">{listing.title}</p>

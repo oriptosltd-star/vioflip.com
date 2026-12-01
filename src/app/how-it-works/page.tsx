@@ -11,7 +11,7 @@ const STEPS: { title: string; text: string }[] = [
 
 export default function HowItWorksPage() {
   return (
-    <div className="mx-auto max-w-2xl space-y-8 pt-6">
+    <div className="w-full space-y-8 pt-6">
       <h1 className="text-3xl">How it works</h1>
       <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
         <EscrowSteps current="none" />

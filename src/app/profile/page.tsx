@@ -39,7 +39,7 @@ export default async function OwnProfilePage() {
   const rating = me.ratingAvg ? Number(me.ratingAvg.toString()) : null;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6 pt-6">
+    <div className="w-full space-y-6 pt-6">
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-3xl">{me.username}</h1>
         <TrustBadge level={me.trustLevel} />
