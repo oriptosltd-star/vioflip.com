@@ -10,7 +10,7 @@ export default async function AdminCategoriesPage() {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold italic">Categories</h2>
+      <h2 className="text-2xl font-semibold">Categories</h2>
       <div className="mt-4">
         <CategoryForm />
       </div>

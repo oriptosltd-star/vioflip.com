@@ -9,7 +9,7 @@ export default async function AdminActivityPage() {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold italic">Activity</h2>
+      <h2 className="text-2xl font-semibold">Activity</h2>
       {rows.length === 0 ? (
         <p className="mt-6 text-sm text-[#1B2530]/60">No activity yet.</p>
       ) : (

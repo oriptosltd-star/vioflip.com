@@ -1,6 +1,8 @@
 import { prisma } from "@/lib/admin";
 import { formatUSD, formatDate } from "../_components/format";
 import { ActionButton } from "../_components/actions";
+import { UserRoleForm } from "../_components/forms";
+import { Badge, EmptyState } from "@/components/ui";
 
 const ROLES = ["buyer", "seller", "both", "admin", "support"];
 
@@ -34,18 +36,22 @@ export default async function AdminUsersPage({
 
   return (
     <div>
-      <h2 className="text-2xl font-bold italic">Users</h2>
+      <h2 className="text-2xl font-semibold">Users</h2>
+      <p className="mt-1 text-sm text-ink/55">
+        Search, suspend, change role or trust level. Role and trust changes
+        are saved per user and written to the audit log.
+      </p>
       <form method="get" className="mt-4 flex flex-wrap gap-2">
         <input
           name="q"
           defaultValue={sp.q ?? ""}
           placeholder="Search username / email"
-          className="rounded-md border border-[#1B2530]/20 px-3 py-2 text-sm"
+          className="rounded-full border border-line bg-white px-4 py-2 text-sm outline-none focus:border-brand"
         />
         <select
           name="role"
           defaultValue={sp.role ?? ""}
-          className="rounded-md border border-[#1B2530]/20 px-3 py-2 text-sm"
+          className="rounded-full border border-line bg-white px-4 py-2 text-sm outline-none focus:border-brand"
         >
           <option value="">All roles</option>
           {ROLES.map((r) => (
@@ -55,68 +61,78 @@ export default async function AdminUsersPage({
         <select
           name="banned"
           defaultValue={sp.banned ?? ""}
-          className="rounded-md border border-[#1B2530]/20 px-3 py-2 text-sm"
+          className="rounded-full border border-line bg-white px-4 py-2 text-sm outline-none focus:border-brand"
         >
           <option value="">All</option>
           <option value="true">Banned</option>
           <option value="false">Active</option>
         </select>
-        <button className="rounded-md bg-[#0077FE] px-4 py-2 text-sm font-bold text-white">
+        <button className="rounded-full bg-brand px-5 py-2 text-sm font-bold text-white transition hover:bg-[#0063d6]">
           Filter
         </button>
       </form>
 
       {users.length === 0 ? (
-        <p className="mt-6 text-sm text-[#1B2530]/60">No users found.</p>
+        <div className="mt-4">
+          <EmptyState title="No users found" hint="Try a different search or filter." />
+        </div>
       ) : (
-        <div className="overflow-x-auto rounded-[32px] border border-line bg-white shadow-sm">
-        <table className="mt-4 w-full min-w-[720px] text-left text-sm">
-          <thead>
-            <tr className="border-b text-xs uppercase text-[#1B2530]/60">
-              <th className="py-2 pr-2">User</th>
-              <th className="py-2 pr-2">Role</th>
-              <th className="py-2 pr-2">Trust</th>
-              <th className="py-2 pr-2">ID verified</th>
-              <th className="py-2 pr-2">Deals</th>
-              <th className="py-2 pr-2">Balance</th>
-              <th className="py-2 pr-2">Status</th>
-              <th className="py-2 pr-2">Joined</th>
-              <th className="py-2">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {users.map((u) => (
-              <tr key={u.id} className="border-b">
-                <td className="py-2 pr-2">
-                  <div className="font-bold">{u.username}</div>
-                  <div className="text-xs text-[#1B2530]/60">{u.email}</div>
-                </td>
-                <td className="py-2 pr-2">{u.role}</td>
-                <td className="py-2 pr-2">{u.trustLevel}</td>
-                <td className="py-2 pr-2">{u.idVerified ? "Yes" : "No"}</td>
-                <td className="py-2 pr-2">{u.completedDeals}</td>
-                <td className="py-2 pr-2">{formatUSD(u.walletBalanceCents)}</td>
-                <td className="py-2 pr-2">{u.isBanned ? "Banned" : "Active"}</td>
-                <td className="py-2 pr-2">{formatDate(u.createdAt)}</td>
-                <td className="py-2">
-                  {u.isBanned ? (
-                    <ActionButton
-                      label="Activate"
-                      url={`/api/v1/admin/users/${u.id}/activate`}
-                    />
-                  ) : (
-                    <ActionButton
-                      label="Suspend"
-                      url={`/api/v1/admin/users/${u.id}/suspend`}
-                      danger
-                      confirmText={`Suspend ${u.username}?`}
-                    />
-                  )}
-                </td>
+        <div className="mt-4 overflow-x-auto rounded-[32px] border border-line bg-white shadow-sm">
+          <table className="w-full min-w-[860px] text-left text-sm">
+            <thead>
+              <tr className="border-b border-line text-xs uppercase text-ink/50">
+                <th className="px-4 py-3 pr-2">User</th>
+                <th className="px-2 py-3">Role / Trust</th>
+                <th className="px-2 py-3">ID verified</th>
+                <th className="px-2 py-3">Deals</th>
+                <th className="px-2 py-3">Balance</th>
+                <th className="px-2 py-3">Status</th>
+                <th className="px-2 py-3">Joined</th>
+                <th className="px-4 py-3">Actions</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {users.map((u) => (
+                <tr key={u.id} className="border-b border-line last:border-0">
+                  <td className="px-4 py-3 pr-2">
+                    <div className="font-bold text-ink">{u.username}</div>
+                    <div className="text-xs text-ink/50">{u.email}</div>
+                  </td>
+                  <td className="px-2 py-3">
+                    <UserRoleForm userId={u.id} role={u.role} trustLevel={u.trustLevel} />
+                  </td>
+                  <td className="px-2 py-3">
+                    <Badge tone={u.idVerified ? "green" : "gray"}>
+                      {u.idVerified ? "Yes" : "No"}
+                    </Badge>
+                  </td>
+                  <td className="px-2 py-3">{u.completedDeals}</td>
+                  <td className="px-2 py-3 font-bold">{formatUSD(u.walletBalanceCents)}</td>
+                  <td className="px-2 py-3">
+                    <Badge tone={u.isBanned ? "coral" : "green"}>
+                      {u.isBanned ? "Banned" : "Active"}
+                    </Badge>
+                  </td>
+                  <td className="px-2 py-3">{formatDate(u.createdAt)}</td>
+                  <td className="px-4 py-3">
+                    {u.isBanned ? (
+                      <ActionButton
+                        label="Activate"
+                        url={`/api/v1/admin/users/${u.id}/activate`}
+                      />
+                    ) : (
+                      <ActionButton
+                        label="Suspend"
+                        url={`/api/v1/admin/users/${u.id}/suspend`}
+                        danger
+                        confirmText={`Suspend ${u.username}?`}
+                      />
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </div>

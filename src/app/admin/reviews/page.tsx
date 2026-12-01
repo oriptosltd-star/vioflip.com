@@ -15,7 +15,7 @@ export default async function AdminReviewsPage() {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold italic">Reviews</h2>
+      <h2 className="text-2xl font-semibold">Reviews</h2>
       {reviews.length === 0 ? (
         <p className="mt-6 text-sm text-[#1B2530]/60">No reviews yet.</p>
       ) : (

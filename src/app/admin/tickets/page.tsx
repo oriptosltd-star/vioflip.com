@@ -24,19 +24,19 @@ export default async function AdminTicketsPage({
 
   return (
     <div>
-      <h2 className="text-2xl font-bold italic">Support tickets</h2>
+      <h2 className="text-2xl font-semibold">Support tickets</h2>
       <form method="get" className="mt-4 flex flex-wrap gap-2">
         <select
           name="status"
           defaultValue={sp.status ?? ""}
-          className="rounded-md border border-[#1B2530]/20 px-3 py-2 text-sm"
+          className="rounded-full border border-line bg-white px-4 py-2 text-sm outline-none focus:border-brand"
         >
           <option value="">All statuses</option>
           {STATUSES.map((s) => (
             <option key={s} value={s}>{s}</option>
           ))}
         </select>
-        <button className="rounded-md bg-[#0077FE] px-4 py-2 text-sm font-bold text-white">
+        <button className="rounded-full bg-brand px-5 py-2 text-sm font-bold text-white transition hover:bg-[#0063d6]">
           Filter
         </button>
       </form>

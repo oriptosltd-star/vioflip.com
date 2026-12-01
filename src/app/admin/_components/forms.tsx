@@ -5,9 +5,9 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
 const inputCls =
-  "w-full rounded-md border border-[#1B2530]/20 bg-white px-3 py-2 text-sm text-[#1B2530] outline-none focus:border-[#0077FE]";
+  "w-full rounded-full border border-line bg-white px-4 py-2 text-sm text-ink outline-none focus:border-brand";
 const btnCls =
-  "rounded-md bg-[#0077FE] px-4 py-2 text-sm font-bold text-white disabled:opacity-50";
+  "rounded-full bg-brand px-5 py-2 text-sm font-bold text-white transition hover:bg-[#0063d6] disabled:opacity-50";
 
 function useSubmit(url: string, method: string) {
   const router = useRouter();
@@ -147,6 +147,54 @@ export function ReplyForm({ ticketId }: { ticketId: string }) {
       <input className={inputCls} placeholder="Reply" value={reply} onChange={(e) => setReply(e.target.value)} required />
       <button className={btnCls} disabled={busy}>Send</button>
       {error && <span className="text-xs text-[#FE5C4A]">{error}</span>}
+    </form>
+  );
+}
+
+export function UserRoleForm({
+  userId,
+  role,
+  trustLevel,
+}: {
+  userId: string;
+  role: string;
+  trustLevel: string;
+}) {
+  const { submit, busy, error } = useSubmit(`/api/v1/admin/users/${userId}`, "PATCH");
+  const [nextRole, setNextRole] = useState(role);
+  const [nextTrust, setNextTrust] = useState(trustLevel);
+  const changed = nextRole !== role || nextTrust !== trustLevel;
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    if (!changed) return;
+    await submit({ role: nextRole, trustLevel: nextTrust });
+  }
+  return (
+    <form onSubmit={onSubmit} className="flex flex-wrap items-center gap-1.5">
+      <select
+        aria-label="Role"
+        className="rounded-full border border-line bg-white px-2.5 py-1.5 text-xs font-semibold text-ink outline-none focus:border-brand"
+        value={nextRole}
+        onChange={(e) => setNextRole(e.target.value)}
+      >
+        {["buyer", "seller", "both", "admin", "support"].map((r) => (
+          <option key={r} value={r}>{r}</option>
+        ))}
+      </select>
+      <select
+        aria-label="Trust level"
+        className="rounded-full border border-line bg-white px-2.5 py-1.5 text-xs font-semibold text-ink outline-none focus:border-brand"
+        value={nextTrust}
+        onChange={(e) => setNextTrust(e.target.value)}
+      >
+        {["new", "verified", "trusted", "elite"].map((t) => (
+          <option key={t} value={t}>{t}</option>
+        ))}
+      </select>
+      <button className={btnCls} disabled={busy || !changed} type="submit">
+        Save
+      </button>
+      {error && <span className="text-xs font-semibold text-coral">{error}</span>}
     </form>
   );
 }

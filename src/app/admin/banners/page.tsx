@@ -10,7 +10,7 @@ export default async function AdminBannersPage() {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold italic">Banners</h2>
+      <h2 className="text-2xl font-semibold">Banners</h2>
       <div className="mt-4">
         <BannerForm />
       </div>

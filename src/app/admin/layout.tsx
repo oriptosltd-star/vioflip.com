@@ -1,25 +1,41 @@
-import Link from "next/link";
+import { AdminShell, type AdminNavCounts } from "./_components/shell";
 import { requireAdminPage } from "./_components/guard";
+import { prisma } from "@/lib/admin";
 
 // Admin pages read the live DB on every request — never prerender at
 // build time (no DATABASE_URL exists at build time in this workspace).
 export const dynamic = "force-dynamic";
 
-const TABS = [
-  { href: "/admin", label: "Overview" },
-  { href: "/admin/listings", label: "Listings" },
-  { href: "/admin/orders", label: "Orders" },
-  { href: "/admin/users", label: "Users" },
-  { href: "/admin/categories", label: "Categories" },
-  { href: "/admin/reviews", label: "Reviews" },
-  { href: "/admin/reports", label: "Reports" },
-  { href: "/admin/promo-codes", label: "Promo codes" },
-  { href: "/admin/banners", label: "Banners" },
-  { href: "/admin/tickets", label: "Tickets" },
-  { href: "/admin/wallet", label: "Wallet" },
-  { href: "/admin/settings", label: "Settings" },
-  { href: "/admin/activity", label: "Activity" },
-];
+/** Sidebar badges. Any query failing (DB down) falls back to 0 — a badge
+ *  must never crash the whole admin shell. */
+async function getNavCounts(): Promise<AdminNavCounts> {
+  const zero: AdminNavCounts = {
+    pendingKyc: 0,
+    openDisputes: 0,
+    openTickets: 0,
+    pendingWithdrawals: 0,
+  };
+  try {
+    const [pendingKyc, openDisputes, openTickets, pendingWithdrawals] =
+      await Promise.all([
+        prisma.user.count({
+          where: {
+            OR: [{ idVerificationStatus: "pending" }, { diditStatus: "review" }],
+          },
+        }),
+        prisma.order.count({ where: { disputeStatus: "open" } }),
+        (prisma as any).supportTicket.count({
+          where: { status: { in: ["open", "in_progress"] } },
+        }),
+        prisma.walletTransaction.count({
+          where: { type: "withdraw", status: "pending" },
+        }),
+      ]);
+    return { pendingKyc, openDisputes, openTickets, pendingWithdrawals };
+  } catch {
+    return zero;
+  }
+}
 
 export default async function AdminLayout({
   children,
@@ -27,26 +43,12 @@ export default async function AdminLayout({
   children: React.ReactNode;
 }) {
   const admin = await requireAdminPage();
+  const counts = await getNavCounts();
   return (
-    <div className="min-h-screen bg-white text-[#1B2530]">
-      <header className="border-b border-[#1B2530]/10 bg-[#1B2530] px-4 py-3 text-white">
-        <div className="flex items-center justify-between gap-3">
-          <h1 className="vf-logo shrink-0 text-lg text-white">Vio Flip — Admin</h1>
-          <span className="min-w-0 truncate text-xs opacity-80">{admin.email}</span>
-        </div>
-        <nav className="mt-3 flex flex-wrap gap-1">
-          {TABS.map((tab) => (
-            <Link
-              key={tab.href}
-              href={tab.href}
-              className="rounded-md px-2.5 py-1.5 text-xs font-bold text-white/80 hover:bg-white/10 hover:text-white"
-            >
-              {tab.label}
-            </Link>
-          ))}
-        </nav>
-      </header>
-      <main className="w-full px-4 py-6 sm:px-6 lg:px-8">{children}</main>
+    <div className="min-h-[calc(100vh-10rem)] rounded-[32px] bg-[#F4F6F8] p-4 sm:p-6">
+      <AdminShell counts={counts} email={admin.email}>
+        {children}
+      </AdminShell>
     </div>
   );
 }

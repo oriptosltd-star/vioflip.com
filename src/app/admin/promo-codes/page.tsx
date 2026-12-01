@@ -11,7 +11,7 @@ export default async function AdminPromoCodesPage() {
 
   return (
     <div>
-      <h2 className="text-2xl font-bold italic">Promo codes</h2>
+      <h2 className="text-2xl font-semibold">Promo codes</h2>
       <div className="mt-4">
         <PromoForm />
       </div>

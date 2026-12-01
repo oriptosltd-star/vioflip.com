@@ -39,12 +39,12 @@ export default async function AdminOrdersPage({
 
   return (
     <div>
-      <h2 className="text-2xl font-bold italic">Orders</h2>
+      <h2 className="text-2xl font-semibold">Orders</h2>
       <form method="get" className="mt-4 flex flex-wrap gap-2">
         <select
           name="status"
           defaultValue={sp.status ?? ""}
-          className="rounded-md border border-[#1B2530]/20 px-3 py-2 text-sm"
+          className="rounded-full border border-line bg-white px-4 py-2 text-sm outline-none focus:border-brand"
         >
           <option value="">All statuses</option>
           {STATUSES.map((s) => (
@@ -56,13 +56,13 @@ export default async function AdminOrdersPage({
         <select
           name="dispute"
           defaultValue={sp.dispute ?? ""}
-          className="rounded-md border border-[#1B2530]/20 px-3 py-2 text-sm"
+          className="rounded-full border border-line bg-white px-4 py-2 text-sm outline-none focus:border-brand"
         >
           <option value="">All disputes</option>
           <option value="open">Open disputes</option>
           <option value="resolved">Resolved disputes</option>
         </select>
-        <button className="rounded-md bg-[#0077FE] px-4 py-2 text-sm font-bold text-white">
+        <button className="rounded-full bg-brand px-5 py-2 text-sm font-bold text-white transition hover:bg-[#0063d6]">
           Filter
         </button>
       </form>
